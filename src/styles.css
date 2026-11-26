@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ESTILOS GENERALES DEL PROYECTO
+   Aquí solo viven:
+   1. Fondos generales, bordes y estados
+   2. Barra de navegación y pie de página
+   3. Botones generales reutilizables
+   4. Paleta de colores unificada del Panel Admin (Productos, Usuarios, Categorías)
+   ============================================================================ */
+:root {
+  /* --------------------------------------------------------------------------
+     1. FONDOS Y COLORES GENERALES
+     -------------------------------------------------------------------------- */
+  --color-fondo-pagina: #f8fafc;        /* Fondo general de la aplicación */
+  --color-fondo-tarjeta: #ffffff;       /* Fondo base de tarjetas/paneles */
+  --color-fondo-contenedor: #f1f5f9;    /* Fondo de contenedores suaves */
+  --color-borde: #e2e8f0;               /* Borde estándar */
+  --color-borde-fuerte: #94a3b8;        /* Borde con mayor contraste */
+
+  --color-texto-titulo: #0f172a;        /* Color base de títulos */
+  --color-texto-descripcion: #64748b;   /* Color base de descripciones */
+  --color-acento: #2563eb;              /* Color de acento general */
+  --color-acento-hover: #1d4ed8;        /* Hover del color de acento */
+  --color-acento-suave: #eff6ff;        /* Fondo suave de etiquetas */
+  --color-acento-texto: #1e40af;        /* Texto sobre fondo suave */
+
+  --color-error: #dc2626;
+  --color-error-fondo: #fef2f2;
+
+  /* --------------------------------------------------------------------------
+     2. BARRA DE NAVEGACIÓN Y PIE DE PÁGINA (Navbar & Footer)
+     -------------------------------------------------------------------------- */
+  --nav-fondo: rgba(255, 255, 255, 0.95);
+  --nav-borde: #e2e8f0;
+  --nav-logo: #2563eb;
+  --nav-enlace: #64748b;
+  --nav-enlace-hover: #0f172a;
+
+  --footer-fondo: #ffffff;
+  --footer-borde: #e2e8f0;
+  --footer-titulo: #2563eb;
+  --footer-texto: #64748b;
+
+  /* --------------------------------------------------------------------------
+     3. BOTONES GENERALES
+     -------------------------------------------------------------------------- */
+  --btn-primario-fondo: #2563eb;
+  --btn-primario-hover: #1d4ed8;
+  --btn-primario-texto: #ffffff;
+
+  --btn-secundario-fondo: #ffffff;
+  --btn-secundario-hover: #f1f5f9;
+  --btn-secundario-texto: #0f172a;
+  --btn-secundario-borde: #e2e8f0;
+
+  --btn-whatsapp-fondo: #25D366;
+  --btn-whatsapp-hover: #20ba59;
+  --btn-whatsapp-texto: #ffffff;
+
+  /* --------------------------------------------------------------------------
+     4. PALETA DE COLORES ADMIN (Productos, Usuarios y Categorías)
+     Todo el panel administrativo comparte esta única paleta.
+     -------------------------------------------------------------------------- */
+  --admin-fondo-pagina: #f8fafc;
+  --admin-fondo-tarjeta: #ffffff;
+  --admin-borde: #e2e8f0;
+  --admin-titulo: #0f172a;
+  --admin-subtitulo: #64748b;
+  --admin-acento: #2563eb;
+  --admin-acento-hover: #1d4ed8;
+  --admin-boton-primario-fondo: #2563eb;
+  --admin-boton-primario-hover: #1d4ed8;
+  --admin-boton-primario-texto: #ffffff;
+  --admin-boton-secundario-fondo: #ffffff;
+  --admin-boton-secundario-hover: #f1f5f9;
+  --admin-boton-secundario-texto: #0f172a;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-fondo-pagina);
+    color: var(--color-texto-titulo);
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+/* ============================================================================
+   CLASES GENERALES REUTILIZABLES (Layout, Navbar, Footer, Botones y Admin)
+   ============================================================================ */
+@layer components {
+  /* --- Generales --- */
+  .fondo-pagina {
+    background-color: var(--color-fondo-pagina);
+  }
+
+  .tarjeta-superficie {
+    background-color: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+  }
+
+  .texto-titulo {
+    color: var(--color-texto-titulo);
+  }
+
+  .texto-descripcion {
+    color: var(--color-texto-descripcion);
+  }
+
+  .texto-acento {
+    color: var(--color-acento);
+  }
+
+  .etiqueta-acento {
+    background-color: var(--color-acento-suave);
+    color: var(--color-acento-texto);
+    border: 1px solid color-mix(in srgb, var(--color-acento) 20%, transparent);
+  }
+
+  /* --- Navbar y Footer --- */
+  .barra-navegacion {
+    background-color: var(--nav-fondo);
+    border-bottom: 1px solid var(--nav-borde);
+  }
+
+  .barra-navegacion .nav-logo {
+    color: var(--nav-logo);
+  }
+
+  .barra-navegacion .nav-enlace {
+    color: var(--nav-enlace);
+  }
+
+  .barra-navegacion .nav-enlace:hover {
+    color: var(--nav-enlace-hover);
+  }
+
+  .pie-pagina {
+    background-color: var(--footer-fondo);
+    border-top: 1px solid var(--footer-borde);
+  }
+
+  .pie-pagina .pie-marca h2 {
+    color: var(--footer-titulo);
+  }
+
+  .pie-pagina .pie-marca p,
+  .pie-pagina .pie-legal {
+    color: var(--footer-texto);
+  }
+
+  /* --- Botones --- */
+  .btn-primario {
+    background-color: var(--btn-primario-fondo);
+    color: var(--btn-primario-texto);
+    transition: all 0.2s ease;
+  }
+
+  .btn-primario:hover:not(:disabled) {
+    background-color: var(--btn-primario-hover);
+  }
+
+  .btn-secundario {
+    background-color: var(--btn-secundario-fondo);
+    color: var(--btn-secundario-texto);
+    border: 1px solid var(--btn-secundario-borde);
+    transition: all 0.2s ease;
+  }
+
+  .btn-secundario:hover:not(:disabled) {
+    background-color: var(--btn-secundario-hover);
+  }
+
+  .btn-whatsapp {
+    background-color: var(--btn-whatsapp-fondo);
+    color: var(--btn-whatsapp-texto);
+    transition: all 0.2s ease;
+  }
+
+  .btn-whatsapp:hover:not(:disabled) {
+    background-color: var(--btn-whatsapp-hover);
+  }
+
+  /* --- Campos de Formulario --- */
+  .campo-entrada {
+    background-color: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto-titulo);
+    transition: all 0.2s ease;
+  }
+
+  .campo-entrada:focus {
+    border-color: var(--color-acento);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-acento);
+  }
+
+  /* --- Panel Administrativo (Productos, Usuarios y Categorías) --- */
+  .pagina-admin-productos,
+  .pagina-admin-usuarios {
+    --color-fondo-pagina: var(--admin-fondo-pagina);
+    --color-fondo-tarjeta: var(--admin-fondo-tarjeta);
+    --color-borde: var(--admin-borde);
+    --color-texto-titulo: var(--admin-titulo);
+    --color-texto-descripcion: var(--admin-subtitulo);
+    --color-acento: var(--admin-acento);
+    --color-acento-hover: var(--admin-acento-hover);
+    --btn-primario-fondo: var(--admin-boton-primario-fondo);
+    --btn-primario-hover: var(--admin-boton-primario-hover);
+    --btn-primario-texto: var(--admin-boton-primario-texto);
+    --btn-secundario-fondo: var(--admin-boton-secundario-fondo);
+    --btn-secundario-hover: var(--admin-boton-secundario-hover);
+    --btn-secundario-texto: var(--admin-boton-secundario-texto);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .glass-panel {
+    background: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  .neon-glow {
+    transition: all 0.25s ease;
+  }
+
+  .neon-glow:hover {
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .hero-gradient {
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 0.75) 50%, var(--color-fondo-pagina) 100%);
+  }
+
+  /* Ocultar barra de desplazamiento en navegadores */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

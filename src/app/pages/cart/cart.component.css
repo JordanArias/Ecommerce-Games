@@ -1,0 +1,77 @@
+/* ============================================================================
+   ESTILOS Y COLORES EXCLUSIVOS DEL MÓDULO CARRITO (CART)
+   ============================================================================ */
+:host {
+  /* 1. Cabecera del Carrito */
+  --cart-titulo: #0f172a;
+  --cart-contador: #64748b;
+
+  /* 2. Tarjetas de Ítems y Estado Vacío */
+  --cart-card-fondo: #ffffff;
+  --cart-card-borde: #e2e8f0;
+  --cart-item-titulo: #0f172a;
+  --cart-item-descripcion: #64748b;
+  --cart-item-precio: #2563eb;
+  --cart-btn-catalogo-fondo: #2563eb;
+  --cart-btn-catalogo-hover: #1d4ed8;
+
+  /* 3. Resumen del Pedido */
+  --cart-resumen-fondo: #ffffff;
+  --cart-resumen-borde: #e2e8f0;
+  --cart-resumen-titulo: #0f172a;
+  --cart-resumen-subtotal: #0f172a;
+  --cart-resumen-total: #2563eb;
+  --cart-btn-whatsapp-fondo: #25D366;
+  --cart-btn-whatsapp-hover: #20ba59;
+}
+
+/* --- Cabecera --- */
+.cabecera-carrito .texto-titulo {
+  color: var(--cart-titulo);
+}
+.cabecera-carrito .texto-descripcion {
+  color: var(--cart-contador);
+}
+
+/* --- Listado y Tarjetas --- */
+.lista-carrito .carrito-vacio,
+.lista-carrito .item-carrito {
+  background-color: var(--cart-card-fondo);
+  border-color: var(--cart-card-borde);
+}
+.lista-carrito .carrito-vacio .btn-primario {
+  background-color: var(--cart-btn-catalogo-fondo);
+}
+.lista-carrito .carrito-vacio .btn-primario:hover {
+  background-color: var(--cart-btn-catalogo-hover);
+}
+.lista-carrito .item-titulo {
+  color: var(--cart-item-titulo);
+}
+.lista-carrito .item-descripcion {
+  color: var(--cart-item-descripcion);
+}
+.lista-carrito .item-precio {
+  color: var(--cart-item-precio);
+}
+
+/* --- Resumen del Pedido --- */
+.resumen-pedido > div {
+  background-color: var(--cart-resumen-fondo);
+  border-color: var(--cart-resumen-borde);
+}
+.resumen-pedido h2 {
+  color: var(--cart-resumen-titulo);
+}
+.resumen-pedido .texto-titulo {
+  color: var(--cart-resumen-subtotal);
+}
+.resumen-pedido .texto-precio {
+  color: var(--cart-resumen-total);
+}
+.resumen-pedido .btn-whatsapp {
+  background-color: var(--cart-btn-whatsapp-fondo);
+}
+.resumen-pedido .btn-whatsapp:hover:not(:disabled) {
+  background-color: var(--cart-btn-whatsapp-hover);
+}

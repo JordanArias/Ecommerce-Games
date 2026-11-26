@@ -1,0 +1,308 @@
+<main class="pagina-inicio pt-20">
+  <!-- ====================================================================
+       HERO SECTION
+       ==================================================================== -->
+  <section
+    class="seccion-hero relative h-[65vh] md:h-[85vh] min-h-[500px] w-full overflow-hidden flex items-end pb-8 md:pb-stack-lg">
+    <div class="hero-fondo absolute inset-0 z-0">
+      <img class="w-full h-full object-cover object-center" alt="SNEAKER_LAB Hero Image" src="/assets/shoes_fondo.jpg">
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+
+    <div class="hero-contenido relative z-10 px-4 md:px-margin-desktop max-w-container-max mx-auto w-full">
+      <div class="max-w-2xl">
+        <span
+          class="etiqueta-acento inline-block px-3 py-1 font-label-bold text-[10px] sm:text-label-sm uppercase mb-3 md:mb-stack-sm rounded-md shadow-sm">
+          Rendimiento Sin Límites
+        </span>
+        <h1
+          class="hero-titulo font-display-lg text-[32px] sm:text-[44px] md:text-display-lg texto-titulo mb-4 md:mb-stack-sm uppercase leading-tight tracking-tight">
+          LA PRÓXIMA<br><span class="texto-acento">EVOLUCIÓN</span>
+        </h1>
+        <p class="hero-descripcion font-body-lg text-body-sm md:text-body-lg texto-descripcion mb-6 md:mb-stack-md max-w-md">
+          Diseño de precisión para el atleta urbano. Experimenta la fusión de la alta costura y la tecnología deportiva
+          revolucionaria.
+        </p>
+
+        <div class="hero-acciones flex flex-col sm:flex-row gap-stack-sm">
+          <button routerLink="/products"
+            class="btn-primario px-6 py-3 sm:px-10 sm:py-4 font-label-bold text-label-bold uppercase shadow-md rounded">
+            Ver Catálogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       CATEGORIES / PRODUCTS SECTION (Mobile-First Dynamic Database Grid)
+       ==================================================================== -->
+  <section class="seccion-categorias px-4 md:px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+    <div class="seccion-cabecera flex flex-col sm:flex-row justify-between sm:items-end gap-3 mb-6 md:mb-stack-md">
+      <div>
+        <h2
+          class="font-display-sm text-[26px] sm:text-headline-lg md:text-display-sm texto-titulo uppercase tracking-tight">
+          PRODUCTOS</h2>
+        <p class="font-body-md text-body-sm sm:text-body-md texto-descripcion">Muestra productos filtrado por
+          categoría</p>
+      </div>
+      <a routerLink="/products"
+        class="inline-flex items-center gap-2 texto-titulo hover:text-secondary-fixed transition-colors font-label-bold text-label-sm sm:text-label-bold uppercase w-fit group">
+        <span>Explorar Todo el Catálogo</span>
+        <span
+          class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">chevron_right</span>
+      </a>
+    </div>
+
+    @if (loading()) {
+    <!-- Skeletons de carga (Mobile-First) -->
+    <div class="lista-categorias-cargando grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-gutter">
+      <div
+        class="aspect-[16/10] sm:aspect-[4/5] rounded-xl bg-surface-container animate-pulse border border-outline-variant">
+      </div>
+      <div
+        class="aspect-[16/10] sm:aspect-[4/5] rounded-xl bg-surface-container animate-pulse border border-outline-variant">
+      </div>
+    </div>
+    } @else if (categories().length === 0) {
+    <div class="estado-vacio glass-card p-8 text-center texto-descripcion rounded-xl">
+      <p class="text-sm">No se encontraron categorías registradas en el inventario.</p>
+    </div>
+    } @else {
+    <!-- Grilla responsiva de categorías desde la BD -->
+    <div class="lista-categorias grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-gutter">
+      @for (cat of categories(); track cat.id) {
+      <a [routerLink]="['/products']" [queryParams]="{ category: cat.id }"
+        class="tarjeta-categoria tarjeta-producto group relative overflow-hidden rounded-xl cursor-pointer aspect-[16/10] sm:aspect-[4/5] flex flex-col justify-end p-5 md:p-6 shadow-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-secondary-fixed">
+
+        <!-- Imagen de la categoría obtenida del inventario de Supabase -->
+        <img
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          [src]="cat.imagen_url" [alt]="cat.nombre" loading="lazy">
+
+        <!-- Gradiente de fondo para contraste óptico perfecto en imágenes claras y oscuras -->
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent transition-opacity duration-300 group-hover:from-slate-950/95">
+        </div>
+
+        <!-- Badge contador de productos -->
+        <div class="categoria-contador absolute top-4 right-4 z-10">
+          <span
+            class="px-2.5 py-1 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-label-bold text-white uppercase tracking-wider">
+            {{ cat.count }} {{ cat.count === 1 ? 'modelo' : 'modelos' }}
+          </span>
+        </div>
+
+        <!-- Contenido textual inferior -->
+        <div class="categoria-info relative z-10 flex flex-col">
+          <h3
+            class="font-display-sm text-2xl sm:text-2xl md:text-3xl text-white uppercase font-bold tracking-tight group-hover:text-blue-300 transition-colors">
+            {{ cat.nombre }}
+          </h3>
+          @if (cat.descripcion) {
+          <p class="font-body-md text-xs sm:text-sm text-slate-300 line-clamp-1 mt-1 opacity-90">
+            {{ cat.descripcion }}
+          </p>
+          }
+          <div
+            class="mt-3 flex items-center gap-2 text-blue-300 font-label-bold text-[11px] sm:text-xs uppercase tracking-wider group-hover:text-white transition-colors">
+            <span>VER PRODUCTOS</span>
+            <span
+              class="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+          </div>
+        </div>
+      </a>
+      }
+    </div>
+    }
+  </section>
+
+  <!-- ====================================================================
+       TRENDING PRODUCTS SECTION
+       ==================================================================== -->
+  <section class="seccion-tendencias bg-surface border-y border-outline-variant py-stack-lg">
+    <div class="px-4 md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="seccion-cabecera flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-stack-md">
+        <div>
+          <h2 class="font-display-sm text-[24px] sm:text-display-sm texto-titulo uppercase">TENDENCIAS AHORA</h2>
+          <p class="font-body-md text-body-sm md:text-body-md texto-descripcion">Las siluetas más codiciadas.</p>
+        </div>
+        <button routerLink="/products"
+          class="hidden md:flex items-center gap-2 texto-titulo hover:text-secondary-fixed transition-colors">
+          <span class="font-label-bold text-label-bold uppercase">Ver Colección</span>
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+
+      <div class="lista-productos grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
+        @if (loading()) {
+        <!-- Spinner de carga -->
+        <div class="estado-cargando col-span-full flex justify-center py-10">
+          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary-fixed"></div>
+        </div>
+        } @else {
+        <!-- Listado de productos destacados -->
+        @for (product of featuredProducts(); track product.id) {
+        <article
+          class="tarjeta-producto group flex flex-col h-full cursor-pointer rounded-xl overflow-hidden shadow-sm hover:shadow-md">
+          <div (click)="openDetail(product)"
+            class="producto-imagen relative aspect-square overflow-hidden bg-surface-container cursor-pointer group/img">
+            <span
+              class="producto-etiqueta-destacado btn-primario absolute top-3 left-3 z-10 px-2.5 py-1 font-label-bold text-[10px] uppercase rounded shadow-sm">Destacado</span>
+            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              [alt]="product.nombre" [src]="product.imagen_url">
+            <div
+              class="producto-overlay absolute inset-0 bg-slate-900/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-stack-sm">
+              <button (click)="$event.stopPropagation(); addToCart(product)"
+                class="p-3.5 bg-white texto-titulo shadow-md rounded-full hover:bg-secondary-fixed hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+              </button>
+              <button (click)="$event.stopPropagation(); openDetail(product)"
+                class="p-3.5 bg-white texto-titulo shadow-md rounded-full hover:bg-secondary-fixed hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div (click)="openDetail(product)" class="producto-info p-4 flex flex-col flex-grow gap-1 cursor-pointer group/title">
+            <span class="producto-categoria font-label-sm text-[10px] texto-acento font-bold uppercase tracking-wider">{{
+              $any(product.categorias)?.nombre || 'Categoría' }}</span>
+            <h4
+              class="producto-titulo font-headline-lg text-[13px] md:text-body-lg texto-titulo font-bold leading-tight break-words group-hover/title:text-secondary-fixed transition-colors">
+              {{ product.nombre }}</h4>
+            <p class="producto-descripcion texto-descripcion text-[11px] md:text-xs leading-relaxed line-clamp-2">{{
+              product.descripcion }}</p>
+            <p class="producto-precio font-display-sm texto-precio text-base md:text-lg font-bold mt-auto pt-2">Bs.{{
+              product.precio.toFixed(2) }}</p>
+          </div>
+        </article>
+        }
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       COMMUNITY SECTION
+       ==================================================================== -->
+  <section class="seccion-comunidad px-4 md:px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+    <div
+      class="comunidad-tarjeta relative glass-card p-6 sm:p-12 md:p-24 overflow-hidden rounded-2xl">
+      <div
+        class="absolute -right-20 -top-20 w-96 h-96 bg-secondary-fixed/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+      <div class="relative z-10 max-w-xl">
+        <h2
+          class="font-display-sm text-[24px] sm:text-headline-lg md:text-display-sm texto-titulo uppercase mb-4 md:mb-stack-sm">
+          ÚNETE A LA<br><span class="texto-acento">COMUNIDAD LAB</span></h2>
+        <p class="font-body-md text-body-sm md:text-body-md texto-descripcion mb-6 md:mb-stack-md">Sé el primero
+          en acceder a lanzamientos exclusivos, eventos privados de la comunidad y actualizaciones anticipadas del
+          calendario.</p>
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+          <a href="https://chat.whatsapp.com/TU_ENLACE_AQUI" target="_blank" rel="noopener noreferrer"
+            class="btn-whatsapp font-label-bold text-label-bold px-10 py-4 uppercase shadow-md flex items-center justify-center gap-3 rounded hover:scale-105 active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Unirme al Grupo de WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================================================================
+     MODAL DE DETALLE DE PRODUCTO (Clean Corporate Design)
+     ==================================================================== -->
+@if (showDetailModal() && selectedProduct()) {
+<div class="modal-detalle-producto fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-20">
+  <!-- Backdrop -->
+  <div (click)="closeDetail()"
+    class="modal-fondo absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-300"></div>
+
+  <!-- Modal Content -->
+  <div
+    class="modal-contenido tarjeta-superficie relative shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-10 duration-500 overflow-hidden rounded-2xl flex flex-col md:flex-row max-h-[90vh] w-full max-w-5xl">
+
+    <!-- Botón Cerrar (Móvil) -->
+    <button (click)="closeDetail()"
+      class="modal-btn-cerrar-movil absolute top-4 right-4 z-20 md:hidden bg-white/90 texto-titulo shadow-md rounded-full p-2 border border-outline-variant">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <!-- Imagen del Producto y Galería (Izquierda) -->
+    <div
+      class="modal-galeria w-full md:w-1/2 flex flex-col bg-surface-container border-b md:border-b-0 md:border-r border-outline-variant">
+      <!-- Foto principal activa -->
+      <div
+        class="modal-imagen-principal w-full h-64 sm:h-80 md:h-[400px] relative overflow-hidden bg-slate-100 flex items-center justify-center">
+        <img [alt]="selectedProduct()!.nombre" class="w-full h-full object-cover transition-all duration-300"
+          [src]="activeModalImage() || selectedProduct()!.imagen_url">
+      </div>
+
+      <!-- Tira de miniaturas de la galería (si hay más de 1 imagen) -->
+      @if (getAllProductImages(selectedProduct()).length > 1) {
+      <div class="modal-miniaturas p-3 bg-white border-t border-outline-variant flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+        @for (img of getAllProductImages(selectedProduct()); track $index) {
+        <button type="button" (click)="setActiveModalImage(img)"
+          [class]="(activeModalImage() === img || (!activeModalImage() && $index === 0)) ? 'ring-2 ring-secondary-fixed shadow-sm scale-105' : 'opacity-70 hover:opacity-100 border border-outline-variant'"
+          class="w-14 h-14 sm:w-16 sm:h-16 rounded-md overflow-hidden flex-shrink-0 transition-all bg-white cursor-pointer">
+          <img [src]="img" class="w-full h-full object-cover">
+        </button>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Información (Derecha) -->
+    <div class="modal-info w-full md:w-1/2 p-6 md:p-12 overflow-y-auto flex flex-col">
+      <div class="mb-auto">
+        <div class="flex justify-between items-start mb-4">
+          <span
+            class="etiqueta-acento px-3 py-1 font-label-bold text-[10px] uppercase tracking-widest rounded-md">
+            {{ $any(selectedProduct()!.categorias)?.nombre || 'Categoría' }}
+          </span>
+          <button (click)="closeDetail()"
+            class="hidden md:block texto-descripcion hover:text-secondary transition-colors">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <h2
+          class="modal-titulo font-display-lg text-[22px] sm:text-[28px] md:text-display-sm texto-titulo uppercase italic leading-tight mb-2 tracking-tight">
+          {{ selectedProduct()!.nombre }}
+        </h2>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+          <span class="modal-precio font-display-sm text-[26px] sm:text-display-sm texto-precio leading-none font-bold">
+            Bs. {{ selectedProduct()!.precio.toFixed(2) }}
+          </span>
+          <div class="hidden sm:block h-4 w-px bg-slate-200"></div>
+          <span class="texto-descripcion font-label-bold text-[11px] uppercase tracking-wider">
+            En Stock / Calidad Garantizada
+          </span>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-label-bold text-xs uppercase texto-titulo mb-2 tracking-wider">Descripción</h4>
+            <p class="modal-descripcion texto-descripcion text-sm md:text-base leading-relaxed whitespace-pre-line">
+              {{ selectedProduct()!.descripcion }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones Inferiores -->
+      <div class="modal-acciones pt-8 mt-auto border-t border-outline-variant">
+        <button (click)="addToCart(selectedProduct()!); closeDetail()"
+          class="btn-primario w-full font-label-bold text-label-bold uppercase py-4 rounded shadow-md flex items-center justify-center gap-3 active:scale-95">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          Añadir al Carrito
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}

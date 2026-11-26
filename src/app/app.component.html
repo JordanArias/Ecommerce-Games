@@ -1,0 +1,15 @@
+<!-- Layout Principal de la Aplicación -->
+<div class="contenedor-principal app-container min-h-screen flex flex-col fondo-pagina texto-titulo selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- Navegación Global -->
+  <app-navbar></app-navbar>
+
+  <!-- Área de Contenido Dinámico (Rutas) -->
+  <div class="contenido-principal flex-grow">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Pie de Página Global -->
+  <app-footer></app-footer>
+
+</div>

@@ -1,0 +1,398 @@
+<main class="pagina-admin-productos pt-20 md:pt-24 min-h-screen fondo-pagina">
+  <div class="contenedor-admin px-4 md:px-margin-desktop py-6 md:py-8 max-w-container-max mx-auto">
+    <!-- ====================================================================
+         HEADER Y ACCIONES DE ADMIN
+         ==================================================================== -->
+    <header class="cabecera-admin flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-md">
+      <div class="w-full text-center md:text-left">
+        <h1
+          class="font-display-sm text-[28px] sm:text-display-sm texto-titulo uppercase italic tracking-tight leading-tight">
+          Panel de Inventario
+        </h1>
+        <p class="texto-descripcion font-label-sm text-[11px] sm:text-xs tracking-wider">GESTIÓN CENTRALIZADA DE
+          PRODUCTOS Y CATEGORÍAS</p>
+      </div>
+
+      <div class="acciones-admin flex gap-3 w-full md:w-auto">
+        <button (click)="openCategoryModal()"
+          class="btn-secundario flex-1 md:flex-none flex items-center justify-center gap-2 px-4 md:px-6 py-2.5 font-label-bold uppercase text-[11px] md:text-xs rounded shadow-sm">
+          <span class="material-symbols-outlined text-base">category</span>
+          Categorías
+        </button>
+        <button (click)="openModal()"
+          class="btn-primario flex-1 md:flex-none flex items-center justify-center gap-2 px-4 md:px-6 py-2.5 font-label-bold uppercase text-[11px] md:text-xs rounded shadow-sm">
+          <span class="material-symbols-outlined text-base">add</span>
+          Nuevo Producto
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         BARRA DE FILTROS Y BÚSQUEDA
+         ==================================================================== -->
+    <div
+      class="barra-filtros-admin tarjeta-superficie rounded-xl p-4 mb-4 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="flex flex-col sm:flex-row gap-3 flex-grow max-w-2xl">
+        <!-- Búsqueda por Nombre -->
+        <div class="relative flex-grow">
+          <span
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">search</span>
+          <input [ngModel]="searchFilter()" (ngModelChange)="searchFilter.set($event)" type="text"
+            placeholder="Buscar por nombre o descripción..."
+            class="campo-entrada w-full pl-9 pr-8 py-2 text-sm bg-slate-50 rounded-lg focus:bg-white">
+          @if (searchFilter()) {
+          <button (click)="searchFilter.set('')"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <span class="material-symbols-outlined text-base">close</span>
+          </button>
+          }
+        </div>
+
+        <!-- Filtro por Categoría -->
+        <div class="relative sm:w-64">
+          <select [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)"
+            class="campo-entrada w-full px-3 py-2 text-sm bg-slate-50 rounded-lg focus:bg-white cursor-pointer">
+            <option value="">Todas las Categorías</option>
+            @for (cat of categories(); track cat.id) {
+            <option [value]="cat.id">{{ cat.nombre }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Conteo y Reset -->
+      <div
+        class="flex items-center justify-between sm:justify-end gap-3 text-xs texto-descripcion pt-2 md:pt-0 border-t md:border-t-0 border-outline-variant">
+        <span>
+          Mostrando <strong class="texto-titulo">{{ filteredProducts().length }}</strong> de <strong
+            class="texto-titulo">{{ products().length }}</strong>
+        </span>
+        @if (searchFilter() || categoryFilter()) {
+        <button (click)="resetFilters()"
+          class="texto-acento hover:text-secondary-fixed-dim font-bold flex items-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-sm">filter_alt_off</span>
+          Limpiar
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CONTENIDO PRINCIPAL (TABLA DE PRODUCTOS)
+         ==================================================================== -->
+    <section class="tabla-productos tarjeta-superficie rounded-xl overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="hidden md:table-header-group">
+            <tr class="bg-slate-50 border-b border-outline-variant">
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Imagen</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Producto</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Categoría</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Precio</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Estado</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant block md:table-row-group">
+            @if (loading()) {
+            <tr class="block md:table-row">
+              <td class="px-6 py-10 text-center block md:table-cell" colspan="6">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary-fixed mx-auto"></div>
+              </td>
+            </tr>
+            } @else if (filteredProducts().length === 0) {
+            <tr class="block md:table-row">
+              <td class="px-6 py-12 text-center text-on-surface-variant block md:table-cell" colspan="6">
+                <div class="flex flex-col items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-4xl text-slate-300">search_off</span>
+                  <p class="font-semibold text-slate-700 text-sm">No se encontraron productos coincidentes</p>
+                  <p class="text-xs text-on-surface-variant">Prueba ajustando el término de búsqueda o cambiando la
+                    categoría seleccionada.</p>
+                  @if (searchFilter() || categoryFilter()) {
+                  <button (click)="resetFilters()"
+                    class="mt-2 px-4 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-secondary-fixed font-bold rounded transition-colors inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">filter_alt_off</span>
+                    Limpiar filtros
+                  </button>
+                  }
+                </div>
+              </td>
+            </tr>
+            } @else {
+            @for (product of filteredProducts(); track product.id) {
+            <tr
+              class="hover:bg-slate-50/80 transition-colors group flex flex-col md:table-row border-b border-outline-variant md:border-none p-4 md:p-0">
+              <!-- Col: Imagen -->
+              <td class="md:px-6 md:py-4 mb-3 md:mb-0">
+                <div class="flex items-center gap-4 md:block">
+                  <span
+                    class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-20">Imagen:</span>
+                  <img [src]="product.imagen_url"
+                    class="w-16 h-16 md:w-12 md:h-12 object-cover rounded-md border border-outline-variant shadow-sm"
+                    [alt]="product.nombre">
+                </div>
+              </td>
+              <!-- Col: Nombre -->
+              <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                <div class="flex items-start gap-4 md:block">
+                  <span
+                    class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-20 pt-1">Producto:</span>
+                  <div class="min-w-0">
+                    <div class="font-label-bold text-secondary text-sm md:text-base">{{ product.nombre }}</div>
+                    <div class="text-[11px] text-on-surface-variant line-clamp-1 md:max-w-[220px]">{{
+                      product.descripcion }}</div>
+                  </div>
+                </div>
+              </td>
+              <!-- Col: Categoría -->
+              <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                <div class="flex items-center gap-4 md:block">
+                  <span
+                    class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-20">Categoría:</span>
+                  <span
+                    class="px-2.5 py-1 bg-secondary-container text-on-secondary-container border border-secondary-fixed/20 rounded text-[10px] font-bold uppercase tracking-wider">
+                    {{ $any(product.categorias)?.nombre || 'S/C' }}
+                  </span>
+                </div>
+              </td>
+              <!-- Col: Precio -->
+              <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                <div class="flex items-center gap-4 md:block">
+                  <span
+                    class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-20">Precio:</span>
+                  <span class="font-display-sm text-secondary-fixed font-bold text-sm md:text-base">Bs. {{
+                    product.precio.toFixed(2) }}</span>
+                </div>
+              </td>
+              <!-- Col: Estado -->
+              <td class="md:px-6 md:py-4 mb-4 md:mb-0">
+                <div class="flex items-center gap-4 md:block">
+                  <span
+                    class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-20">Estado:</span>
+                  <div class="flex items-center gap-2">
+                    <span [class]="product.estado === 'activo' ? 'bg-emerald-500' : 'bg-slate-400'"
+                      class="w-2 h-2 rounded-full"></span>
+                    <span class="text-[11px] uppercase font-bold text-slate-700">{{ product.estado }}</span>
+                  </div>
+                </div>
+              </td>
+              <!-- Col: Acciones -->
+              <td class="md:px-6 md:py-4 border-t border-outline-variant md:border-none pt-4 md:pt-0">
+                <div class="flex justify-end md:justify-start gap-3 md:gap-2">
+                  <button (click)="openModal(product)"
+                    class="flex items-center gap-1.5 px-3 py-1.5 md:p-2 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-secondary-fixed transition-all rounded">
+                    <span class="material-symbols-outlined text-base">edit</span>
+                    <span class="md:hidden text-[10px] font-bold uppercase">Editar</span>
+                  </button>
+                  <button (click)="deleteProduct(product.id)"
+                    class="flex items-center gap-1.5 px-3 py-1.5 md:p-2 bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-error transition-all rounded">
+                    <span class="material-symbols-outlined text-base">delete</span>
+                    <span class="md:hidden text-[10px] font-bold uppercase">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: CREAR / EDITAR PRODUCTO
+       ==================================================================== -->
+  @if (showModal()) {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div (click)="closeModal()"
+      class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-300"></div>
+    <div
+      class="relative bg-white border border-outline-variant shadow-2xl rounded-2xl animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto w-full max-w-2xl">
+      <header
+        class="p-4 md:p-6 border-b border-outline-variant flex justify-between items-center sticky top-0 bg-white z-20">
+        <h2 class="font-display-sm text-[20px] md:text-headline-lg text-secondary uppercase italic">
+          {{ isEditing() ? 'Editar Producto' : 'Nuevo Producto' }}
+        </h2>
+        <button (click)="closeModal()"
+          class="material-symbols-outlined text-slate-400 hover:text-secondary">close</button>
+      </header>
+
+      <form (submit)="$event.preventDefault(); saveProduct()" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Campo: Nombre -->
+        <div class="space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">Nombre del Producto</label>
+          <input [(ngModel)]="currentProduct().nombre" name="nombre"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all rounded"
+            type="text" required>
+        </div>
+
+        <!-- Campo: Precio -->
+        <div class="space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">Precio (BS)</label>
+          <input [(ngModel)]="currentProduct().precio" name="precio"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all rounded"
+            type="number" step="0.01" required>
+        </div>
+
+        <!-- Campo: Descripción (Full Width) -->
+        <div class="md:col-span-2 space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">Descripción</label>
+          <textarea [(ngModel)]="currentProduct().descripcion" name="descripcion" rows="3"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all resize-none rounded"></textarea>
+        </div>
+
+        <!-- Campo: Imagen File -->
+        <div class="md:col-span-2 space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">
+            Imagen del Producto
+          </label>
+          <input type="file" accept="image/*" (change)="onImageSelected($event)"
+            class="w-full bg-slate-50 border border-outline-variant p-2.5 text-sm text-slate-700 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-secondary-fixed file:text-white hover:file:bg-secondary-fixed-dim">
+
+          @if (currentProduct().imagen_url) {
+          <img [src]="currentProduct().imagen_url"
+            class="w-24 h-24 object-cover mt-3 rounded-md border border-outline-variant shadow-sm">
+          }
+        </div>
+
+        <!-- Campo: Galería de Imágenes Secundarias (Ángulos / Detalles) -->
+        <div class="md:col-span-2 space-y-2 border-t border-outline-variant pt-3">
+          <div class="flex justify-between items-center">
+            <label class="font-label-bold text-xs uppercase text-slate-700">
+              Imágenes Adicionales / Galería (Ángulos, suela, detalles)
+            </label>
+            <span class="text-[11px] text-slate-500 font-medium">
+              {{ (currentProduct().imagenes || []).length }} fotos añadidas
+            </span>
+          </div>
+
+          <input type="file" multiple accept="image/*" (change)="onSecondaryImagesSelected($event)"
+            class="w-full bg-slate-50 border border-outline-variant p-2.5 text-sm text-slate-700 rounded file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-700 file:text-white hover:file:bg-slate-800 cursor-pointer">
+
+          @if (uploadingSecondary()) {
+          <div class="flex items-center gap-2 text-xs text-secondary-fixed py-1">
+            <div class="animate-spin rounded-full h-3.5 w-3.5 border-b-2 border-secondary-fixed"></div>
+            <span>Subiendo imágenes adicionales a Supabase...</span>
+          </div>
+          }
+
+          @if ((currentProduct().imagenes || []).length > 0) {
+          <div class="flex flex-wrap gap-3 mt-2 p-3 bg-slate-50 rounded-lg border border-outline-variant">
+            @for (img of (currentProduct().imagenes || []); track $index) {
+            <div
+              class="relative group w-20 h-20 rounded-md overflow-hidden border border-outline-variant bg-white shadow-sm flex-shrink-0">
+              <img [src]="img" class="w-full h-full object-cover">
+              <button type="button" (click)="removeSecondaryImage($index)"
+                class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 opacity-90 hover:opacity-100 hover:scale-110 transition-all shadow-md"
+                title="Eliminar foto">
+                <span class="material-symbols-outlined text-[14px] block leading-none">close</span>
+              </button>
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Campo: Categoría -->
+        <div class="space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">Categoría</label>
+          <select [(ngModel)]="currentProduct().categoria_id" name="categoria_id"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all rounded">
+            @for (cat of categories(); track cat.id) {
+            <option [value]="cat.id">{{ cat.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Campo: Estado -->
+        <div class="space-y-1">
+          <label class="font-label-bold text-xs uppercase text-slate-700">Estado</label>
+          <select [(ngModel)]="currentProduct().estado" name="estado"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all rounded">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+
+        <!-- Campo: Destacado -->
+        <div class="md:col-span-2 flex items-center gap-3 py-2">
+          <input [(ngModel)]="currentProduct().destacado" name="destacado" id="destacado-check"
+            class="w-4 h-4 accent-secondary-fixed cursor-pointer" type="checkbox">
+          <label for="destacado-check" class="font-label-bold text-xs uppercase text-slate-700 cursor-pointer">
+            Marcar como Producto Destacado
+          </label>
+        </div>
+
+        <!-- Acciones del Modal -->
+        <div class="md:col-span-2 pt-4 flex gap-3 border-t border-outline-variant">
+          <button (click)="closeModal()" type="button"
+            class="flex-1 py-3 border border-outline-variant bg-white text-secondary hover:bg-slate-50 font-label-bold uppercase text-xs transition-all rounded">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 bg-secondary-fixed text-white hover:bg-secondary-fixed-dim font-label-bold uppercase text-xs transition-all shadow-sm rounded">
+            {{ isEditing() ? 'Actualizar Producto' : 'Crear Producto' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <!-- ====================================================================
+       MODAL: GESTIÓN DE CATEGORÍAS
+       ==================================================================== -->
+  @if (showCategoryModal()) {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div (click)="closeCategoryModal()"
+      class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-300"></div>
+    <div
+      class="relative bg-white border border-outline-variant shadow-2xl rounded-2xl animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto w-full max-w-md">
+      <header
+        class="p-4 md:p-6 border-b border-outline-variant flex justify-between items-center sticky top-0 bg-white z-20">
+        <h2 class="font-display-sm text-[20px] md:text-headline-lg text-secondary uppercase italic">Categorías</h2>
+        <button (click)="closeCategoryModal()"
+          class="material-symbols-outlined text-slate-400 hover:text-secondary">close</button>
+      </header>
+
+      <div class="p-4 md:p-6 space-y-8">
+        <!-- Formulario Nueva Categoría -->
+        <div class="space-y-4">
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Nombre de la Nueva Categoría</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input [(ngModel)]="newCatName"
+                class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded"
+                placeholder="Ej: Running, Urban, Training..." type="text">
+              <button (click)="addCategory()" [disabled]="!newCatName()"
+                class="w-full sm:w-auto px-5 py-2.5 bg-secondary-fixed text-white font-label-bold uppercase text-xs hover:bg-secondary-fixed-dim transition-all disabled:opacity-50 flex-shrink-0 rounded shadow-sm">
+                Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Categorías Existentes -->
+        <div class="space-y-3">
+          <h3 class="font-label-bold text-xs uppercase text-slate-700 border-b border-outline-variant pb-2">
+            Categorías Existentes
+          </h3>
+          <div class="grid grid-cols-1 gap-2">
+            @for (cat of categories(); track cat.id) {
+            <div
+              class="flex justify-between items-center p-3 bg-slate-50 rounded-lg border border-outline-variant group gap-2">
+              <span class="text-sm font-label-bold text-secondary break-words min-w-0">{{ cat.nombre }}</span>
+              <button (click)="deleteCategory(cat.id)"
+                class="text-slate-400 hover:text-error transition-colors flex-shrink-0">
+                <span class="material-symbols-outlined text-base">delete</span>
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</main>

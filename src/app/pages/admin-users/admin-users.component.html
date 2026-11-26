@@ -1,0 +1,207 @@
+<main class="pagina-admin-usuarios pt-20 md:pt-24 min-h-screen fondo-pagina">
+  <div class="contenedor-admin px-4 md:px-margin-desktop py-6 md:py-8 max-w-container-max mx-auto">
+    <!-- ====================================================================
+         CABECERA DE ADMINISTRACIÓN DE USUARIOS
+         ==================================================================== -->
+    <header class="cabecera-admin flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-md">
+      <div class="w-full text-center md:text-left">
+        <h1 class="font-display-sm text-[28px] sm:text-display-sm texto-titulo uppercase italic tracking-tight leading-tight">
+          Gestión de Usuarios
+        </h1>
+        <p class="texto-descripcion font-label-sm uppercase text-[11px] sm:text-xs tracking-wider">Control de Accesos y Perfiles de Clientes</p>
+      </div>
+      
+      <button (click)="openAddModal()" class="btn-primario w-full md:w-auto flex items-center justify-center gap-2 px-6 md:px-8 py-2.5 font-label-bold uppercase text-[11px] md:text-xs rounded shadow-sm">
+        <span class="material-symbols-outlined text-base">person_add</span>
+        Registrar Nuevo Usuario
+      </button>
+    </header>
+
+    <!-- ====================================================================
+         LISTADO DE USUARIOS (TABLA)
+         ==================================================================== -->
+    <section class="tabla-usuarios tarjeta-superficie rounded-xl overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="hidden md:table-header-group">
+            <tr class="bg-slate-50 border-b border-outline-variant">
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Avatar</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Nombre Completo</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Rol</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Teléfono</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Registro</th>
+              <th class="px-6 py-4 font-label-bold text-xs uppercase text-on-surface-variant">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant block md:table-row-group">
+            @if (loading()) {
+              <tr class="block md:table-row">
+                <td class="px-6 py-10 text-center block md:table-cell" colspan="6">
+                  <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary-fixed mx-auto"></div>
+                </td>
+              </tr>
+            } @else {
+              @for (user of users(); track user.id) {
+                <tr class="hover:bg-slate-50/80 transition-colors group flex flex-col md:table-row border-b border-outline-variant md:border-none p-4 md:p-0">
+                  <!-- Col: Avatar -->
+                  <td class="md:px-6 md:py-4 mb-3 md:mb-0">
+                    <div class="flex items-center gap-4 md:block">
+                      <span class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-24">Avatar:</span>
+                      <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-secondary font-bold text-xs uppercase border border-outline-variant shadow-sm">
+                        {{ user.nombre.charAt(0) }}{{ user.apellidos.charAt(0) }}
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <!-- Col: Información Personal -->
+                  <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                    <div class="flex items-start gap-4 md:block">
+                      <span class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-24 pt-1">Usuario:</span>
+                      <div class="min-w-0">
+                        <div class="font-label-bold text-secondary text-sm md:text-base">{{ user.nombre }} {{ user.apellidos }}</div>
+                        <div class="text-xs text-on-surface-variant mt-0.5">{{ user.email || 'Sin correo registrado' }}</div>
+                        <div class="text-[9px] text-slate-400 tracking-wider uppercase mt-1">ID: {{ user.id.substring(0, 8) }}...</div>
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <!-- Col: Rol -->
+                  <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                    <div class="flex items-center gap-4 md:block">
+                      <span class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-24">Rol:</span>
+                      <button (click)="toggleRole(user)" 
+                              [class]="user.rol === 'admin' ? 'bg-secondary-fixed text-white shadow-sm' : 'bg-slate-100 text-slate-700 border border-outline-variant'"
+                              class="px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider transition-all hover:opacity-90 active:scale-95">
+                        {{ user.rol }}
+                      </button>
+                    </div>
+                  </td>
+                  
+                  <!-- Col: Teléfono -->
+                  <td class="md:px-6 md:py-4 mb-2 md:mb-0">
+                    <div class="flex items-center gap-4 md:block">
+                      <span class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-24">Teléfono:</span>
+                      <span class="font-label-sm text-slate-600 text-xs">{{ user.telefono || 'Sin registro' }}</span>
+                    </div>
+                  </td>
+                  
+                  <!-- Col: Fecha -->
+                  <td class="md:px-6 md:py-4 mb-4 md:mb-0">
+                    <div class="flex items-center gap-4 md:block">
+                      <span class="md:hidden font-label-bold text-[10px] uppercase text-on-surface-variant w-24">Registro:</span>
+                      <span class="text-xs text-slate-600 font-medium">{{ user.creado_en | date:'shortDate' }}</span>
+                    </div>
+                  </td>
+                  
+                  <!-- Col: Acciones -->
+                  <td class="md:px-6 md:py-4 border-t border-outline-variant md:border-none pt-4 md:pt-0">
+                    <div class="flex justify-end md:justify-start gap-3 md:gap-2">
+                      <button (click)="openEditModal(user)" class="flex items-center gap-1.5 px-3 py-1.5 md:p-2 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-secondary-fixed transition-all rounded">
+                        <span class="material-symbols-outlined text-base">edit</span>
+                        <span class="md:hidden text-[10px] font-bold uppercase">Editar</span>
+                      </button>
+                      <button (click)="deleteUser(user)" class="flex items-center gap-1.5 px-3 py-1.5 md:p-2 bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-error transition-all rounded">
+                        <span class="material-symbols-outlined text-base">delete</span>
+                        <span class="md:hidden text-[10px] font-bold uppercase">Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: REGISTRO DE NUEVO USUARIO
+       ==================================================================== -->
+  @if (showAddModal()) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div (click)="closeAddModal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-300"></div>
+      <div class="relative bg-white border border-outline-variant shadow-2xl rounded-2xl animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto w-full max-w-md">
+        <header class="p-4 md:p-6 border-b border-outline-variant flex justify-between items-center sticky top-0 bg-white z-20">
+          <h2 class="font-display-sm text-[20px] md:text-headline-lg text-secondary uppercase italic">Nuevo Usuario</h2>
+          <button (click)="closeAddModal()" class="material-symbols-outlined text-slate-400 hover:text-secondary">close</button>
+        </header>
+        
+        <form (submit)="$event.preventDefault(); createUser()" class="p-6 space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label class="font-label-bold text-xs uppercase text-slate-700">Nombre</label>
+              <input [(ngModel)]="newNombre" name="nombre" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="text" required>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-bold text-xs uppercase text-slate-700">Apellido</label>
+              <input [(ngModel)]="newApellidos" name="apellidos" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="text" required>
+            </div>
+          </div>
+          
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Correo Electrónico</label>
+            <input [(ngModel)]="newEmail" name="email" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="email" placeholder="ejemplo@correo.com" required>
+          </div>
+          
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Contraseña Temporal</label>
+            <input [(ngModel)]="newPassword" name="password" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="password" minlength="6" required>
+          </div>
+
+          @if (addError()) {
+            <p class="text-error text-xs font-bold uppercase">{{ addError() }}</p>
+          }
+
+          <div class="pt-4 flex gap-3 border-t border-outline-variant">
+            <button (click)="closeAddModal()" type="button" class="flex-1 py-3 border border-outline-variant bg-white text-secondary hover:bg-slate-50 font-label-bold uppercase text-xs transition-all rounded">
+              Cancelar
+            </button>
+            <button [disabled]="addLoading()" type="submit" class="flex-1 py-3 bg-secondary-fixed text-white font-label-bold uppercase text-xs transition-all shadow-sm hover:bg-secondary-fixed-dim rounded disabled:opacity-50">
+              {{ addLoading() ? 'Registrando...' : 'Registrar Usuario' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- ====================================================================
+       MODAL: EDICIÓN DE PERFIL
+       ==================================================================== -->
+  @if (showEditModal()) {
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div (click)="closeEditModal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-300"></div>
+      <div class="relative bg-white border border-outline-variant shadow-2xl rounded-2xl animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto w-full max-w-md">
+        <header class="p-6 border-b border-outline-variant flex justify-between items-center">
+          <h2 class="font-display-sm text-headline-lg text-secondary uppercase italic">Editar Perfil</h2>
+          <button (click)="closeEditModal()" class="material-symbols-outlined text-slate-400 hover:text-secondary">close</button>
+        </header>
+        
+        <form (submit)="$event.preventDefault(); saveUser()" class="p-6 space-y-4">
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Nombre</label>
+            <input [(ngModel)]="editNombre" name="edit_nombre" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="text" required>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Apellido</label>
+            <input [(ngModel)]="editApellidos" name="edit_apellidos" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" type="text" required>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-bold text-xs uppercase text-slate-700">Número de Teléfono</label>
+            <input [(ngModel)]="editTelefono" name="edit_telefono" class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none rounded" placeholder="+XX XXXXXXXX" type="text">
+          </div>
+
+          <div class="pt-4 flex gap-3 border-t border-outline-variant">
+            <button (click)="closeEditModal()" type="button" class="flex-1 py-3 border border-outline-variant bg-white text-secondary hover:bg-slate-50 font-label-bold uppercase text-xs transition-all rounded">
+              Cancelar
+            </button>
+            <button type="submit" class="flex-1 py-3 bg-secondary-fixed text-white font-label-bold uppercase text-xs transition-all shadow-sm hover:bg-secondary-fixed-dim rounded">
+              Actualizar Perfil
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</main>

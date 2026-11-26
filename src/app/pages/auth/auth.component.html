@@ -1,0 +1,66 @@
+<main class="pagina-login min-h-screen flex items-center justify-center px-4 md:p-margin-desktop relative overflow-hidden fondo-pagina">
+  <div class="absolute -top-24 -left-24 w-96 h-96 bg-secondary-fixed/5 blur-[120px] rounded-full pointer-events-none"></div>
+  <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary-fixed/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="w-full max-w-md relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div class="tarjeta-login tarjeta-superficie p-6 sm:p-8 md:p-10 shadow-xl rounded-2xl">
+      <header class="login-cabecera text-center mb-8">
+        <h1 class="font-display-sm text-[26px] sm:text-display-sm texto-titulo uppercase italic tracking-tight leading-tight">
+          Acceso Corporativo
+        </h1>
+        <p class="texto-descripcion font-label-sm uppercase tracking-wider mt-2 text-xs">
+          Ingresa a tu panel de administración o cuenta de cliente
+        </p>
+      </header>
+
+      <form (submit)="onSubmit($event)" class="formulario-login space-y-5">
+        <div class="space-y-1.5">
+          <label class="font-label-bold text-xs uppercase texto-titulo tracking-wider">Correo Electrónico</label>
+          <div class="relative flex items-center group">
+            <span class="material-symbols-outlined absolute left-3.5 texto-descripcion group-focus-within:text-secondary-fixed transition-colors pointer-events-none text-xl">mail</span>
+            <input [(ngModel)]="email" 
+                   name="email" 
+                   class="campo-entrada w-full pl-11 pr-4 py-3 text-sm placeholder:text-slate-400 rounded" 
+                   placeholder="correo@empresa.com" 
+                   type="email" 
+                   required>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="font-label-bold text-xs uppercase texto-titulo tracking-wider">Contraseña</label>
+          <div class="relative flex items-center group">
+            <span class="material-symbols-outlined absolute left-3.5 texto-descripcion group-focus-within:text-secondary-fixed transition-colors pointer-events-none text-xl">lock</span>
+            <input [(ngModel)]="password" 
+                   name="password" 
+                   class="campo-entrada w-full pl-11 pr-4 py-3 text-sm placeholder:text-slate-400 rounded" 
+                   placeholder="••••••••" 
+                   type="password" 
+                   required>
+          </div>
+        </div>
+
+        @if (error()) {
+          <div class="alerta-error p-3 bg-red-50 border border-red-200 rounded flex gap-2.5 items-center animate-in fade-in zoom-in duration-300">
+            <span class="material-symbols-outlined text-error text-lg">error</span>
+            <p class="text-error text-xs font-semibold">{{ error() }}</p>
+          </div>
+        }
+
+        <div class="pt-2">
+          <button [disabled]="loading()" 
+                  class="btn-primario w-full py-3.5 font-label-bold uppercase text-sm tracking-wider rounded shadow-md active:scale-98 disabled:opacity-50 disabled:scale-100" 
+                  type="submit">
+            {{ loading() ? 'AUTENTICANDO...' : 'INICIAR SESIÓN' }}
+          </button>
+        </div>
+      </form>
+
+      <footer class="login-pie mt-8 pt-6 border-t border-outline-variant text-center">
+        <p class="texto-descripcion text-[11px] tracking-wide">
+          SISTEMA SEGURO SNEAKER_LAB CORP
+        </p>
+      </footer>
+    </div>
+  </div>
+</main>

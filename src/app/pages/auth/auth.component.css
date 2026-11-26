@@ -1,0 +1,57 @@
+/* ============================================================================
+   ESTILOS Y COLORES EXCLUSIVOS DEL MÓDULO LOGIN (AUTH)
+   ============================================================================ */
+:host {
+  --auth-card-fondo: #ffffff;
+  --auth-card-borde: #e2e8f0;
+  --auth-titulo: #0f172a;
+  --auth-subtitulo: #64748b;
+  --auth-label: #0f172a;
+  --auth-input-fondo: #ffffff;
+  --auth-input-borde: #e2e8f0;
+  --auth-input-focus: #2563eb;
+  --auth-btn-fondo: #2563eb;
+  --auth-btn-hover: #1d4ed8;
+  --auth-btn-texto: #ffffff;
+  --auth-pie-texto: #64748b;
+}
+
+.tarjeta-login {
+  background-color: var(--auth-card-fondo);
+  border-color: var(--auth-card-borde);
+}
+
+.login-cabecera .texto-titulo {
+  color: var(--auth-titulo);
+}
+
+.login-cabecera .texto-descripcion {
+  color: var(--auth-subtitulo);
+}
+
+.formulario-login label {
+  color: var(--auth-label);
+}
+
+.formulario-login .campo-entrada {
+  background-color: var(--auth-input-fondo);
+  border-color: var(--auth-input-borde);
+}
+
+.formulario-login .campo-entrada:focus {
+  border-color: var(--auth-input-focus);
+  box-shadow: 0 0 0 1px var(--auth-input-focus);
+}
+
+.formulario-login .btn-primario {
+  background-color: var(--auth-btn-fondo);
+  color: var(--auth-btn-texto);
+}
+
+.formulario-login .btn-primario:hover:not(:disabled) {
+  background-color: var(--auth-btn-hover);
+}
+
+.login-pie .texto-descripcion {
+  color: var(--auth-pie-texto);
+}

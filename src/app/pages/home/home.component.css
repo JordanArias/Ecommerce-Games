@@ -1,0 +1,181 @@
+/* ============================================================================
+   ESTILOS Y COLORES EXCLUSIVOS DE LA PÁGINA INICIAL (HOME)
+   Cada sección tiene sus propios colores para editar sin afectar otros módulos.
+   ============================================================================ */
+:host {
+  /* 1. Sección Hero */
+  --home-hero-etiqueta-fondo: #eff6ff;
+  --home-hero-etiqueta-texto: #1e40af;
+  --home-hero-titulo: #0f172a;
+  --home-hero-acento: #2563eb;
+  --home-hero-descripcion: #64748b;
+  --home-hero-boton-fondo: #2563eb;
+  --home-hero-boton-hover: #1d4ed8;
+  --home-hero-boton-texto: #ffffff;
+
+  /* 2. Sección Categorías */
+  --home-cat-titulo: #0f172a;
+  --home-cat-descripcion: #64748b;
+  --home-cat-enlace: #0f172a;
+  --home-cat-enlace-hover: #2563eb;
+  --home-cat-card-fondo: #ffffff;
+  --home-cat-card-borde: #e2e8f0;
+  --home-cat-card-borde-hover: #2563eb;
+
+  /* 3. Sección Tendencias (Cards de Productos en Home) */
+  --home-tendencias-fondo: #ffffff;
+  --home-tendencias-borde: #e2e8f0;
+  --home-tendencias-titulo: #0f172a;
+  --home-tendencias-descripcion: #64748b;
+
+  --home-card-fondo: #ffffff;
+  --home-card-borde: #e2e8f0;
+  --home-card-borde-hover: rgba(37, 99, 235, 0.5);
+  --home-card-imagen-fondo: #f1f5f9;
+  --home-card-badge-fondo: #2563eb;
+  --home-card-badge-texto: #ffffff;
+  --home-card-categoria: #2563eb;
+  --home-card-titulo: #0f172a;
+  --home-card-titulo-hover: #2563eb;
+  --home-card-descripcion: #64748b;
+  --home-card-precio: #2563eb;
+
+  /* 4. Sección Comunidad */
+  --home-comunidad-fondo: #ffffff;
+  --home-comunidad-borde: #e2e8f0;
+  --home-comunidad-titulo: #0f172a;
+  --home-comunidad-acento: #2563eb;
+  --home-comunidad-descripcion: #64748b;
+  --home-comunidad-btn-fondo: #25D366;
+  --home-comunidad-btn-hover: #20ba59;
+
+  /* 5. Modal de Detalle en Home */
+  --home-modal-fondo: #ffffff;
+  --home-modal-borde: #e2e8f0;
+  --home-modal-titulo: #0f172a;
+  --home-modal-precio: #2563eb;
+  --home-modal-descripcion: #64748b;
+  --home-modal-btn-fondo: #2563eb;
+  --home-modal-btn-hover: #1d4ed8;
+}
+
+/* --- Aplicación: Hero --- */
+.seccion-hero .etiqueta-acento {
+  background-color: var(--home-hero-etiqueta-fondo);
+  color: var(--home-hero-etiqueta-texto);
+}
+.seccion-hero .hero-titulo {
+  color: var(--home-hero-titulo);
+}
+.seccion-hero .hero-titulo .texto-acento {
+  color: var(--home-hero-acento);
+}
+.seccion-hero .hero-descripcion {
+  color: var(--home-hero-descripcion);
+}
+.seccion-hero .btn-primario {
+  background-color: var(--home-hero-boton-fondo);
+  color: var(--home-hero-boton-texto);
+}
+.seccion-hero .btn-primario:hover {
+  background-color: var(--home-hero-boton-hover);
+}
+
+/* --- Aplicación: Categorías --- */
+.seccion-categorias .texto-titulo {
+  color: var(--home-cat-titulo);
+}
+.seccion-categorias .texto-descripcion {
+  color: var(--home-cat-descripcion);
+}
+.seccion-categorias .tarjeta-categoria {
+  background-color: var(--home-cat-card-fondo);
+  border: 1px solid var(--home-cat-card-borde);
+}
+.seccion-categorias .tarjeta-categoria:hover {
+  border-color: var(--home-cat-card-borde-hover);
+}
+
+/* --- Aplicación: Tendencias y Cards de Producto --- */
+.seccion-tendencias {
+  background-color: var(--home-tendencias-fondo);
+  border-color: var(--home-tendencias-borde);
+}
+.seccion-tendencias .seccion-cabecera .texto-titulo {
+  color: var(--home-tendencias-titulo);
+}
+.seccion-tendencias .seccion-cabecera .texto-descripcion {
+  color: var(--home-tendencias-descripcion);
+}
+.seccion-tendencias .tarjeta-producto {
+  background-color: var(--home-card-fondo);
+  border: 1px solid var(--home-card-borde);
+  transition: all 0.3s ease;
+}
+.seccion-tendencias .tarjeta-producto:hover {
+  border-color: var(--home-card-borde-hover);
+}
+.seccion-tendencias .producto-imagen {
+  background-color: var(--home-card-imagen-fondo);
+}
+.seccion-tendencias .producto-etiqueta-destacado {
+  background-color: var(--home-card-badge-fondo);
+  color: var(--home-card-badge-texto);
+}
+.seccion-tendencias .producto-categoria {
+  color: var(--home-card-categoria);
+}
+.seccion-tendencias .producto-titulo {
+  color: var(--home-card-titulo);
+}
+.seccion-tendencias .group\/title:hover .producto-titulo {
+  color: var(--home-card-titulo-hover);
+}
+.seccion-tendencias .producto-descripcion {
+  color: var(--home-card-descripcion);
+}
+.seccion-tendencias .producto-precio {
+  color: var(--home-card-precio);
+}
+
+/* --- Aplicación: Comunidad --- */
+.seccion-comunidad .comunidad-tarjeta {
+  background-color: var(--home-comunidad-fondo);
+  border-color: var(--home-comunidad-borde);
+}
+.seccion-comunidad .texto-titulo {
+  color: var(--home-comunidad-titulo);
+}
+.seccion-comunidad .texto-acento {
+  color: var(--home-comunidad-acento);
+}
+.seccion-comunidad .texto-descripcion {
+  color: var(--home-comunidad-descripcion);
+}
+.seccion-comunidad .btn-whatsapp {
+  background-color: var(--home-comunidad-btn-fondo);
+}
+.seccion-comunidad .btn-whatsapp:hover {
+  background-color: var(--home-comunidad-btn-hover);
+}
+
+/* --- Aplicación: Modal de Detalle --- */
+.modal-detalle-producto .modal-contenido {
+  background-color: var(--home-modal-fondo);
+  border-color: var(--home-modal-borde);
+}
+.modal-detalle-producto .modal-titulo {
+  color: var(--home-modal-titulo);
+}
+.modal-detalle-producto .modal-precio {
+  color: var(--home-modal-precio);
+}
+.modal-detalle-producto .modal-descripcion {
+  color: var(--home-modal-descripcion);
+}
+.modal-detalle-producto .btn-primario {
+  background-color: var(--home-modal-btn-fondo);
+}
+.modal-detalle-producto .btn-primario:hover {
+  background-color: var(--home-modal-btn-hover);
+}
