@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "sneaker-store": {
+    "game-store": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "sneaker-store:build:production"
+              "buildTarget": "game-store:build:production"
             },
             "development": {
-              "buildTarget": "sneaker-store:build:development"
+              "buildTarget": "game-store:build:development"
             }
           },
           "defaultConfiguration": "development"
