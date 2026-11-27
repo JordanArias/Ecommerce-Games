@@ -11,16 +11,16 @@
   --cart-card-borde: #e2e8f0;
   --cart-item-titulo: #0f172a;
   --cart-item-descripcion: #64748b;
-  --cart-item-precio: #2563eb;
-  --cart-btn-catalogo-fondo: #2563eb;
-  --cart-btn-catalogo-hover: #1d4ed8;
+  --cart-item-precio: #733ea5;
+  --cart-btn-catalogo-fondo: #733ea5;
+  --cart-btn-catalogo-hover: #5d2c8c;
 
   /* 3. Resumen del Pedido */
   --cart-resumen-fondo: #ffffff;
   --cart-resumen-borde: #e2e8f0;
   --cart-resumen-titulo: #0f172a;
   --cart-resumen-subtotal: #0f172a;
-  --cart-resumen-total: #2563eb;
+  --cart-resumen-total: #733ea5;
   --cart-btn-whatsapp-fondo: #25D366;
   --cart-btn-whatsapp-hover: #20ba59;
 }

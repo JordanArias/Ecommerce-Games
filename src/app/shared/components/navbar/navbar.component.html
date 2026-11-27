@@ -1,40 +1,38 @@
 <header class="barra-navegacion fixed top-0 w-full z-50 backdrop-blur-md shadow-xs">
-  <nav class="nav-contenedor flex justify-between items-center px-4 md:px-margin-desktop h-16 max-w-container-max mx-auto">
+  <nav
+    class="nav-contenedor flex justify-between items-center px-4 md:px-margin-desktop h-16 max-w-container-max mx-auto">
     <!-- Logotipo -->
-    <a routerLink="/" (click)="closeMobileMenu()" class="nav-logo font-display-lg text-[18px] sm:text-[20px] md:text-headline-lg font-black italic texto-acento tracking-tight hover:opacity-90 transition-opacity flex-shrink-0">
-      SNEAKER_LAB
+    <a routerLink="/" (click)="closeMobileMenu()"
+      class="nav-logo font-display-lg text-[18px] sm:text-[20px] md:text-headline-lg font-black italic texto-acento tracking-tight hover:opacity-90 transition-opacity flex-shrink-0">
+      TECHNOVA
     </a>
 
     <!-- Enlaces de Navegación (Solo Desktop md+) -->
     <div class="nav-enlaces hidden md:flex gap-8 items-center">
-      <a routerLink="/" 
-         routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5" 
-         [routerLinkActiveOptions]="{exact: true}" 
-         class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
+      <a routerLink="/" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
+        [routerLinkActiveOptions]="{exact: true}"
+        class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
         Inicio
       </a>
 
-      <a routerLink="/products" 
-         routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5" 
-         [routerLinkActiveOptions]="{exact: false}" 
-         class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
+      <a routerLink="/products" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
+        [routerLinkActiveOptions]="{exact: false}"
+        class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
         Productos
       </a>
-      
+
       @if (authService.userRole() === 'admin' || authService.userRole() === 'cliente') {
-        <a routerLink="/admin/products" 
-           routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5" 
-           class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
-          Inventario
-        </a>
+      <a routerLink="/admin/products" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
+        class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
+        Inventario
+      </a>
       }
 
       @if (authService.userRole() === 'admin') {
-        <a routerLink="/admin/users" 
-           routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5" 
-           class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
-          Usuarios
-        </a>
+      <a routerLink="/admin/users" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
+        class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
+        Usuarios
+      </a>
       }
     </div>
 
@@ -42,35 +40,36 @@
     <div class="nav-acciones flex items-center gap-1.5 md:gap-3">
       <!-- Carrito -->
       <button routerLink="/cart" (click)="closeMobileMenu()"
-              class="nav-btn-carrito relative p-2 md:p-2.5 hover:bg-surface-container transition-all duration-200 active:scale-95 texto-titulo flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
-              aria-label="Ver carrito">
+        class="nav-btn-carrito relative p-2 md:p-2.5 hover:bg-surface-container transition-all duration-200 active:scale-95 texto-titulo flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
+        aria-label="Ver carrito">
         <span class="material-symbols-outlined text-[20px] md:text-[22px]">shopping_cart</span>
         @if (cartService.itemCount() > 0) {
-          <span class="nav-badge-carrito absolute top-0 right-0 md:-top-1 md:-right-1 btn-primario text-[9px] font-bold w-4 h-4 md:w-5 md:h-5 flex items-center justify-center rounded-full ring-2 ring-white animate-in zoom-in duration-300">
-            {{ cartService.itemCount() }}
-          </span>
+        <span
+          class="nav-badge-carrito absolute top-0 right-0 md:-top-1 md:-right-1 btn-primario text-[9px] font-bold w-4 h-4 md:w-5 md:h-5 flex items-center justify-center rounded-full ring-2 ring-white animate-in zoom-in duration-300">
+          {{ cartService.itemCount() }}
+        </span>
         }
       </button>
 
       <!-- Perfil / Login / Logout -->
       @if (!authService.currentUser()) {
-        <button routerLink="/login" (click)="closeMobileMenu()"
-                class="nav-btn-login p-2 md:p-2.5 hover:bg-surface-container transition-all duration-200 active:scale-95 texto-titulo flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
-                aria-label="Acceder" title="Acceder a tu cuenta">
-          <span class="material-symbols-outlined text-[20px] md:text-[22px]">person</span>
-        </button>
+      <button routerLink="/login" (click)="closeMobileMenu()"
+        class="nav-btn-login p-2 md:p-2.5 hover:bg-surface-container transition-all duration-200 active:scale-95 texto-titulo flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
+        aria-label="Acceder" title="Acceder a tu cuenta">
+        <span class="material-symbols-outlined text-[20px] md:text-[22px]">person</span>
+      </button>
       } @else {
-        <button (click)="logout(); closeMobileMenu()" 
-                class="nav-btn-logout p-2 md:p-2.5 hover:bg-red-50 transition-all duration-200 active:scale-95 text-error flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
-                aria-label="Cerrar Sesión" title="Cerrar sesión">
-          <span class="material-symbols-outlined text-[20px] md:text-[22px]">logout</span>
-        </button>
+      <button (click)="logout(); closeMobileMenu()"
+        class="nav-btn-logout p-2 md:p-2.5 hover:bg-red-50 transition-all duration-200 active:scale-95 text-error flex items-center justify-center rounded-full w-9 h-9 md:w-10 md:h-10 md:border md:border-outline-variant"
+        aria-label="Cerrar Sesión" title="Cerrar sesión">
+        <span class="material-symbols-outlined text-[20px] md:text-[22px]">logout</span>
+      </button>
       }
 
       <!-- Botón Menú Hamburguesa (Exclusivo Móvil) -->
-      <button (click)="toggleMobileMenu()" 
-              class="nav-btn-hamburguesa md:hidden p-2 texto-titulo hover:bg-surface-container rounded-lg transition-colors flex items-center justify-center w-9 h-9 ml-1"
-              aria-label="Abrir menú de navegación">
+      <button (click)="toggleMobileMenu()"
+        class="nav-btn-hamburguesa md:hidden p-2 texto-titulo hover:bg-surface-container rounded-lg transition-colors flex items-center justify-center w-9 h-9 ml-1"
+        aria-label="Abrir menú de navegación">
         <span class="material-symbols-outlined text-[24px]">
           {{ mobileMenuOpen() ? 'close' : 'menu' }}
         </span>
@@ -82,59 +81,55 @@
        MENÚ DESPLEGABLE MÓVIL (Limpio, vertical, con iconos y badges)
        ==================================================================== -->
   @if (mobileMenuOpen()) {
-    <div class="nav-menu-movil md:hidden tarjeta-superficie shadow-xl px-4 py-3 flex flex-col gap-1 animate-in slide-in-from-top-2 duration-200">
-      <div class="text-[10px] font-label-bold uppercase tracking-wider texto-descripcion px-3 py-1">
-        Navegación
-      </div>
-
-      <a routerLink="/" 
-         (click)="closeMobileMenu()"
-         routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold" 
-         [routerLinkActiveOptions]="{exact: true}" 
-         class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
-        <span class="material-symbols-outlined text-lg">home</span>
-        <span>Inicio</span>
-      </a>
-
-      <a routerLink="/products" 
-         (click)="closeMobileMenu()"
-         routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold" 
-         [routerLinkActiveOptions]="{exact: false}" 
-         class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
-        <span class="material-symbols-outlined text-lg">storefront</span>
-        <span>Productos</span>
-      </a>
-
-      @if (authService.userRole() === 'admin' || authService.userRole() === 'cliente') {
-        <div class="my-1 border-t border-outline-variant"></div>
-        <div class="text-[10px] font-label-bold uppercase tracking-wider texto-descripcion px-3 py-1 flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
-          <span>Panel de Gestión</span>
-        </div>
-
-        <a routerLink="/admin/products" 
-           (click)="closeMobileMenu()"
-           routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold" 
-           class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
-          <span class="material-symbols-outlined text-lg">inventory_2</span>
-          <span>Inventario</span>
-        </a>
-      }
-
-      @if (authService.userRole() === 'admin') {
-        <a routerLink="/admin/users" 
-           (click)="closeMobileMenu()"
-           routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold" 
-           class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
-          <span class="material-symbols-outlined text-lg">group</span>
-          <span>Usuarios</span>
-        </a>
-      }
+  <div
+    class="nav-menu-movil md:hidden tarjeta-superficie shadow-xl px-4 py-3 flex flex-col gap-1 animate-in slide-in-from-top-2 duration-200">
+    <div class="text-[10px] font-label-bold uppercase tracking-wider texto-descripcion px-3 py-1">
+      Navegación
     </div>
+
+    <a routerLink="/" (click)="closeMobileMenu()" routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold"
+      [routerLinkActiveOptions]="{exact: true}"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined text-lg">home</span>
+      <span>Inicio</span>
+    </a>
+
+    <a routerLink="/products" (click)="closeMobileMenu()"
+      routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold" [routerLinkActiveOptions]="{exact: false}"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined text-lg">storefront</span>
+      <span>Productos</span>
+    </a>
+
+    @if (authService.userRole() === 'admin' || authService.userRole() === 'cliente') {
+    <div class="my-1 border-t border-outline-variant"></div>
+    <div
+      class="text-[10px] font-label-bold uppercase tracking-wider texto-descripcion px-3 py-1 flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+      <span>Panel de Gestión</span>
+    </div>
+
+    <a routerLink="/admin/products" (click)="closeMobileMenu()"
+      routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined text-lg">inventory_2</span>
+      <span>Inventario</span>
+    </a>
+    }
+
+    @if (authService.userRole() === 'admin') {
+    <a routerLink="/admin/users" (click)="closeMobileMenu()"
+      routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">
+      <span class="material-symbols-outlined text-lg">group</span>
+      <span>Usuarios</span>
+    </a>
+    }
+  </div>
   }
 </header>
 
 <!-- Backdrop click-away para cerrar el menú en móvil -->
 @if (mobileMenuOpen()) {
-  <div (click)="closeMobileMenu()" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs md:hidden"></div>
+<div (click)="closeMobileMenu()" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs md:hidden"></div>
 }

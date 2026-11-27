@@ -38,12 +38,12 @@ module.exports = {
         /* 4. Color Secundario / Acento (Botones, Precios y Enlaces) */
         "secondary": "#0f172a",
         "on-secondary": "#ffffff",
-        "secondary-fixed": "#2563eb",
-        "secondary-fixed-dim": "#1d4ed8",
+        "secondary-fixed": "#733ea5",
+        "secondary-fixed-dim": "#5d2c8c",
         "on-secondary-fixed": "#ffffff",
-        "on-secondary-fixed-variant": "#1e40af",
-        "secondary-container": "#eff6ff",
-        "on-secondary-container": "#1e40af",
+        "on-secondary-fixed-variant": "#5d2c8c",
+        "secondary-container": "#f3e8ff",
+        "on-secondary-container": "#5d2c8c",
 
         /* 5. Color Terciario */
         "tertiary": "#0284c7",
@@ -67,7 +67,7 @@ module.exports = {
         /* 8. Superficies Inversas */
         "inverse-surface": "#0f172a",
         "inverse-on-surface": "#f8fafc",
-        "surface-tint": "#2563eb"
+        "surface-tint": "#733ea5"
       },
       "borderRadius": {
         "DEFAULT": "0.375rem",
@@ -87,14 +87,15 @@ module.exports = {
         "stack-md": "32px"
       },
       "fontFamily": {
-        "display-sm": ["Montserrat", "sans-serif"],
-        "headline-lg": ["Montserrat", "sans-serif"],
-        "label-sm": ["Geist", "sans-serif"],
-        "body-md": ["Inter", "sans-serif"],
-        "headline-lg-mobile": ["Montserrat", "sans-serif"],
-        "body-lg": ["Inter", "sans-serif"],
-        "display-lg": ["Montserrat", "sans-serif"],
-        "label-bold": ["Geist", "sans-serif"]
+        "sans": ["Plus Jakarta Sans", "sans-serif"],
+        "display-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "display-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "label-bold": ["Plus Jakarta Sans", "sans-serif"]
       },
       "fontSize": {
         "display-sm": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],

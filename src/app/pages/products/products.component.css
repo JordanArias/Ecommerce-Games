@@ -12,34 +12,34 @@
   --prod-filtro-input-borde: #e2e8f0;
   --prod-filtro-btn-fondo: #ffffff;
   --prod-filtro-btn-texto: #64748b;
-  --prod-filtro-btn-activo-fondo: #2563eb;
+  --prod-filtro-btn-activo-fondo: #733ea5;
   --prod-filtro-btn-activo-texto: #ffffff;
-  --prod-filtro-precio-acento: #2563eb;
+  --prod-filtro-precio-acento: #733ea5;
 
   /* 3. Tarjetas de Producto */
   --prod-card-fondo: #ffffff;
   --prod-card-borde: #e2e8f0;
-  --prod-card-borde-hover: rgba(37, 99, 235, 0.5);
+  --prod-card-borde-hover: rgba(115, 62, 165, 0.5);
   --prod-card-imagen-fondo: #f1f5f9;
-  --prod-card-badge-fondo: #2563eb;
+  --prod-card-badge-fondo: #733ea5;
   --prod-card-badge-texto: #ffffff;
-  --prod-card-categoria: #2563eb;
+  --prod-card-categoria: #733ea5;
   --prod-card-titulo: #0f172a;
-  --prod-card-titulo-hover: #2563eb;
+  --prod-card-titulo-hover: #733ea5;
   --prod-card-descripcion: #64748b;
-  --prod-card-precio: #2563eb;
-  --prod-card-btn-fondo: #2563eb;
-  --prod-card-btn-hover: #1d4ed8;
+  --prod-card-precio: #733ea5;
+  --prod-card-btn-fondo: #733ea5;
+  --prod-card-btn-hover: #5d2c8c;
   --prod-card-btn-texto: #ffffff;
 
   /* 4. Modal de Detalle de Producto */
   --prod-modal-fondo: #ffffff;
   --prod-modal-borde: #e2e8f0;
   --prod-modal-titulo: #0f172a;
-  --prod-modal-precio: #2563eb;
+  --prod-modal-precio: #733ea5;
   --prod-modal-descripcion: #64748b;
-  --prod-modal-btn-fondo: #2563eb;
-  --prod-modal-btn-hover: #1d4ed8;
+  --prod-modal-btn-fondo: #733ea5;
+  --prod-modal-btn-hover: #5d2c8c;
 }
 
 /* --- Cabecera --- */

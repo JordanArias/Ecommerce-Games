@@ -14,18 +14,29 @@
   /* --------------------------------------------------------------------------
      1. FONDOS Y COLORES GENERALES
      -------------------------------------------------------------------------- */
-  --color-fondo-pagina: #f8fafc;        /* Fondo general de la aplicación */
-  --color-fondo-tarjeta: #ffffff;       /* Fondo base de tarjetas/paneles */
-  --color-fondo-contenedor: #f1f5f9;    /* Fondo de contenedores suaves */
-  --color-borde: #e2e8f0;               /* Borde estándar */
-  --color-borde-fuerte: #94a3b8;        /* Borde con mayor contraste */
+  --color-fondo-pagina: #f8fafc;
+  /* Fondo general de la aplicación */
+  --color-fondo-tarjeta: #ffffff;
+  /* Fondo base de tarjetas/paneles */
+  --color-fondo-contenedor: #f1f5f9;
+  /* Fondo de contenedores suaves */
+  --color-borde: #e2e8f0;
+  /* Borde estándar */
+  --color-borde-fuerte: #94a3b8;
+  /* Borde con mayor contraste */
 
-  --color-texto-titulo: #0f172a;        /* Color base de títulos */
-  --color-texto-descripcion: #64748b;   /* Color base de descripciones */
-  --color-acento: #2563eb;              /* Color de acento general */
-  --color-acento-hover: #1d4ed8;        /* Hover del color de acento */
-  --color-acento-suave: #eff6ff;        /* Fondo suave de etiquetas */
-  --color-acento-texto: #1e40af;        /* Texto sobre fondo suave */
+  --color-texto-titulo: #0f172a;
+  /* Color base de títulos */
+  --color-texto-descripcion: #64748b;
+  /* Color base de descripciones */
+  --color-acento: #733ea5;
+  /* Color de acento general */
+  --color-acento-hover: #5d2c8c;
+  /* Hover del color de acento */
+  --color-acento-suave: #f3e8ff;
+  /* Fondo suave de etiquetas */
+  --color-acento-texto: #5d2c8c;
+  /* Texto sobre fondo suave */
 
   --color-error: #dc2626;
   --color-error-fondo: #fef2f2;
@@ -35,20 +46,20 @@
      -------------------------------------------------------------------------- */
   --nav-fondo: rgba(255, 255, 255, 0.95);
   --nav-borde: #e2e8f0;
-  --nav-logo: #2563eb;
+  --nav-logo: #733ea5;
   --nav-enlace: #64748b;
   --nav-enlace-hover: #0f172a;
 
   --footer-fondo: #ffffff;
   --footer-borde: #e2e8f0;
-  --footer-titulo: #2563eb;
+  --footer-titulo: #733ea5;
   --footer-texto: #64748b;
 
   /* --------------------------------------------------------------------------
      3. BOTONES GENERALES
      -------------------------------------------------------------------------- */
-  --btn-primario-fondo: #2563eb;
-  --btn-primario-hover: #1d4ed8;
+  --btn-primario-fondo: #733ea5;
+  --btn-primario-hover: #5d2c8c;
   --btn-primario-texto: #ffffff;
 
   --btn-secundario-fondo: #ffffff;
@@ -69,10 +80,10 @@
   --admin-borde: #e2e8f0;
   --admin-titulo: #0f172a;
   --admin-subtitulo: #64748b;
-  --admin-acento: #2563eb;
-  --admin-acento-hover: #1d4ed8;
-  --admin-boton-primario-fondo: #2563eb;
-  --admin-boton-primario-hover: #1d4ed8;
+  --admin-acento: #733ea5;
+  --admin-acento-hover: #5d2c8c;
+  --admin-boton-primario-fondo: #733ea5;
+  --admin-boton-primario-hover: #5d2c8c;
   --admin-boton-primario-texto: #ffffff;
   --admin-boton-secundario-fondo: #ffffff;
   --admin-boton-secundario-hover: #f1f5f9;
@@ -107,6 +118,7 @@
    CLASES GENERALES REUTILIZABLES (Layout, Navbar, Footer, Botones y Admin)
    ============================================================================ */
 @layer components {
+
   /* --- Generales --- */
   .fondo-pagina {
     background-color: var(--color-fondo-pagina);
@@ -250,18 +262,19 @@
   }
 
   .neon-glow:hover {
-    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 14px 0 rgba(115, 62, 165, 0.3);
     transform: translateY(-1px);
   }
 
   .hero-gradient {
-    background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 0.75) 50%, var(--color-fondo-pagina) 100%);
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgb(28 3 54 / 74%) 60%, #000000 100%);
   }
 
   /* Ocultar barra de desplazamiento en navegadores */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
