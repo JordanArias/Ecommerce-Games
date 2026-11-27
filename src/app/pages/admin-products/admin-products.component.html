@@ -238,8 +238,9 @@
         <!-- Campo: Descripción (Full Width) -->
         <div class="md:col-span-2 space-y-1">
           <label class="font-label-bold text-xs uppercase text-slate-700">Descripción</label>
-          <textarea [(ngModel)]="currentProduct().descripcion" name="descripcion" rows="3"
-            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-all resize-none rounded"></textarea>
+          <textarea #descTextarea [(ngModel)]="currentProduct().descripcion" name="descripcion" rows="3"
+            (input)="adjustTextareaHeight(descTextarea)"
+            class="w-full bg-white border border-outline-variant p-2.5 text-sm text-secondary focus:border-secondary-fixed outline-none transition-colors resize-none overflow-hidden rounded"></textarea>
         </div>
 
         <!-- Campo: Imagen File -->

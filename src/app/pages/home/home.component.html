@@ -226,68 +226,66 @@
 
   <!-- Modal Content -->
   <div
-    class="modal-contenido tarjeta-superficie relative shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-10 duration-500 overflow-hidden rounded-2xl flex flex-col md:flex-row max-h-[90vh] w-full max-w-5xl">
+    class="modal-contenido tarjeta-superficie relative shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-10 duration-500 overflow-hidden rounded-2xl flex flex-col max-h-[90vh] w-full max-w-5xl">
 
-    <!-- Botón Cerrar (Móvil) -->
-    <button (click)="closeDetail()"
-      class="modal-btn-cerrar-movil absolute top-4 right-4 z-20 md:hidden bg-white/90 texto-titulo shadow-md rounded-full p-2 border border-outline-variant">
-      <span class="material-symbols-outlined">close</span>
+    <!-- Botón Cerrar (Fijo en la esquina superior derecha del modal) -->
+    <button type="button" (click)="closeDetail()" aria-label="Cerrar detalle"
+      class="modal-btn-cerrar absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-white/90 backdrop-blur-sm texto-titulo hover:bg-white hover:scale-105 active:scale-95 shadow-md rounded-full border border-outline-variant transition-all cursor-pointer">
+      <span class="material-symbols-outlined text-[20px]">close</span>
     </button>
 
-    <!-- Imagen del Producto y Galería (Izquierda) -->
-    <div
-      class="modal-galeria w-full md:w-1/2 flex flex-col bg-surface-container border-b md:border-b-0 md:border-r border-outline-variant">
-      <!-- Foto principal activa -->
+    <!-- Cuerpo Principal del Modal -->
+    <div class="modal-cuerpo flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
+      <!-- Imagen del Producto y Galería (Izquierda / Fija) -->
       <div
-        class="modal-imagen-principal w-full h-64 sm:h-80 md:h-[400px] relative overflow-hidden bg-slate-100 flex items-center justify-center">
-        <img [alt]="selectedProduct()!.nombre" class="w-full h-full object-cover transition-all duration-300"
-          [src]="activeModalImage() || selectedProduct()!.imagen_url">
-      </div>
+        class="modal-galeria w-full md:w-1/2 flex-shrink-0 flex flex-col bg-surface-container border-b md:border-b-0 md:border-r border-outline-variant">
+        <!-- Foto principal activa -->
+        <div
+          class="modal-imagen-principal w-full h-52 sm:h-72 md:flex-1 md:min-h-[340px] relative overflow-hidden bg-slate-100 flex items-center justify-center">
+          <img [alt]="selectedProduct()!.nombre" class="w-full h-full object-cover transition-all duration-300"
+            [src]="activeModalImage() || selectedProduct()!.imagen_url">
+        </div>
 
-      <!-- Tira de miniaturas de la galería (si hay más de 1 imagen) -->
-      @if (getAllProductImages(selectedProduct()).length > 1) {
-      <div
-        class="modal-miniaturas p-3 bg-white border-t border-outline-variant flex items-center gap-2.5 overflow-x-auto no-scrollbar">
-        @for (img of getAllProductImages(selectedProduct()); track $index) {
-        <button type="button" (click)="setActiveModalImage(img)"
-          [class]="(activeModalImage() === img || (!activeModalImage() && $index === 0)) ? 'ring-2 ring-secondary-fixed shadow-sm scale-105' : 'opacity-70 hover:opacity-100 border border-outline-variant'"
-          class="w-14 h-14 sm:w-16 sm:h-16 rounded-md overflow-hidden flex-shrink-0 transition-all bg-white cursor-pointer">
-          <img [src]="img" class="w-full h-full object-cover">
-        </button>
+        <!-- Tira de miniaturas de la galería (si hay más de 1 imagen) -->
+        @if (getAllProductImages(selectedProduct()).length > 1) {
+        <div
+          class="modal-miniaturas p-3 bg-white border-t border-outline-variant flex items-center gap-2.5 overflow-x-auto no-scrollbar flex-shrink-0">
+          @for (img of getAllProductImages(selectedProduct()); track $index) {
+          <button type="button" (click)="setActiveModalImage(img)"
+            [class]="(activeModalImage() === img || (!activeModalImage() && $index === 0)) ? 'ring-2 ring-secondary-fixed shadow-sm scale-105' : 'opacity-70 hover:opacity-100 border border-outline-variant'"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-md overflow-hidden flex-shrink-0 transition-all bg-white cursor-pointer">
+            <img [src]="img" class="w-full h-full object-cover">
+          </button>
+          }
+        </div>
         }
       </div>
-      }
-    </div>
 
-    <!-- Información (Derecha) -->
-    <div class="modal-info w-full md:w-1/2 p-6 md:p-12 overflow-y-auto flex flex-col">
-      <div class="mb-auto">
-        <div class="flex justify-between items-start mb-4">
-          <span class="etiqueta-acento px-3 py-1 font-label-bold text-[10px] uppercase tracking-widest rounded-md">
+      <!-- Detalle del Producto (Derecha / Única sección con scroll) -->
+      <div class="modal-info w-full md:w-1/2 flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 md:p-10 md:pr-14">
+        <div class="mb-4">
+          <span class="etiqueta-acento inline-block px-3 py-1 font-label-bold text-[10px] uppercase tracking-widest rounded-md">
             {{ $any(selectedProduct()!.categorias)?.nombre || 'Categoría' }}
           </span>
-          <button (click)="closeDetail()"
-            class="hidden md:block texto-descripcion hover:text-secondary transition-colors">
-            <span class="material-symbols-outlined">close</span>
-          </button>
         </div>
 
         <h2
-          class="modal-titulo font-display-lg text-[22px] sm:text-[28px] md:text-display-sm texto-titulo uppercase italic leading-tight mb-2 tracking-tight">
+          class="modal-titulo font-display-lg text-[22px] sm:text-[28px] md:text-display-sm texto-titulo uppercase italic leading-tight mb-3 tracking-tight">
           {{ selectedProduct()!.nombre }}
         </h2>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+        <div class="flex flex-wrap items-center gap-3 pb-5 mb-5 border-b border-outline-variant">
           <span class="modal-precio font-display-sm text-[26px] sm:text-display-sm texto-precio leading-none font-bold">
             Bs. {{ selectedProduct()!.precio.toFixed(2) }}
           </span>
           <div class="hidden sm:block h-4 w-px bg-slate-200"></div>
-          <span class="texto-descripcion font-label-bold text-[11px] uppercase tracking-wider">
+          <span class="texto-descripcion font-label-bold text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             En Stock / Calidad Garantizada
           </span>
         </div>
 
-        <div class="space-y-6">
+        <div class="space-y-4">
           <div>
             <h4 class="font-label-bold text-xs uppercase texto-titulo mb-2 tracking-wider">Descripción</h4>
             <p class="modal-descripcion texto-descripcion text-sm md:text-base leading-relaxed whitespace-pre-line">
@@ -296,15 +294,25 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Acciones Inferiores -->
-      <div class="modal-acciones pt-8 mt-auto border-t border-outline-variant">
-        <button (click)="addToCart(selectedProduct()!); closeDetail()"
-          class="btn-primario w-full font-label-bold text-label-bold uppercase py-4 rounded shadow-md flex items-center justify-center gap-3 active:scale-95">
-          <span class="material-symbols-outlined">shopping_cart</span>
-          Añadir al Carrito
-        </button>
+    <!-- Sección Aparte Inferior (Fija, sin scroll) -->
+    <div
+      class="modal-acciones flex-shrink-0 px-5 py-3.5 sm:px-6 sm:py-4 md:px-8 md:py-4 bg-slate-50/95 border-t border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="hidden sm:flex flex-col min-w-0">
+        <span class="text-xs font-label-bold uppercase tracking-wider texto-descripcion truncate max-w-xs">
+          {{ selectedProduct()!.nombre }}
+        </span>
+        <span class="modal-precio font-display-sm text-lg font-bold leading-tight">
+          Bs. {{ selectedProduct()!.precio.toFixed(2) }}
+        </span>
       </div>
+
+      <button type="button" (click)="addToCart(selectedProduct()!); closeDetail()"
+        class="btn-primario w-full sm:w-auto sm:min-w-[240px] font-label-bold text-label-bold uppercase px-8 py-3.5 rounded-lg shadow-md flex items-center justify-center gap-2.5 active:scale-95 transition-transform cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+        Añadir al Carrito
+      </button>
     </div>
   </div>
 </div>

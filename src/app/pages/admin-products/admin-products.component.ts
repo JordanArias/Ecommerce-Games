@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, viewChild, effect, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -65,6 +65,8 @@ export class AdminProductsComponent implements OnInit {
   }
 
   // --- Estado de Modales ---
+  /** Referencia al textarea de descripción para auto-ajustar su altura */
+  private descTextarea = viewChild<ElementRef<HTMLTextAreaElement>>('descTextarea');
   /** Controla la visibilidad del modal de Producto */
   public showModal = signal(false);
   /** Indica si el modal está en modo edición o creación */
@@ -90,8 +92,26 @@ export class AdminProductsComponent implements OnInit {
   });
 
   // --- Ciclo de Vida ---
+  constructor() {
+    effect(() => {
+      const textareaRef = this.descTextarea();
+      if (textareaRef) {
+        setTimeout(() => this.adjustTextareaHeight(textareaRef.nativeElement), 0);
+      }
+    });
+  }
+
   ngOnInit(): void {
     this._loadInitialData();
+  }
+
+  /**
+   * Ajusta automáticamente la altura del textarea según su contenido.
+   */
+  public adjustTextareaHeight(textarea: HTMLTextAreaElement | null): void {
+    if (!textarea) return;
+    textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
   }
 
   // --- Operaciones de Datos ---
