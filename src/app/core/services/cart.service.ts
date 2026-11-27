@@ -1,19 +1,30 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, effect, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CartItem } from '../models/cart.model';
 
 /**
  * Servicio central para la gestión del carrito de compras.
- * Proporciona métodos reactivos para añadir, eliminar y actualizar productos.
+ * Proporciona métodos reactivos para añadir, eliminar y actualizar productos,
+ * persistiendo el estado en localStorage.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class CartService {
+  private readonly STORAGE_KEY = 'game_store_cart';
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   /**
    * Estado privado del carrito (Signal).
    * @private
    */
-  private _cartItems = signal<CartItem[]>([]);
+  private _cartItems = signal<CartItem[]>(this.loadCartFromStorage());
+
+  constructor() {
+    effect(() => {
+      this.saveCartToStorage(this._cartItems());
+    });
+  }
 
   /**
    * Items del carrito expuestos como Readonly para evitar mutaciones externas.
@@ -64,13 +75,13 @@ export class CartService {
   }
 
   /**
-   * Actualiza la cantidad de un producto específico.
+   * Actualiza la cantidad de un producto específico (mínimo 1).
+   * Para eliminar un producto se debe usar removeFromCart.
    * @param id ID del producto.
-   * @param quantity Nueva cantidad (si es <= 0 se elimina el producto).
+   * @param quantity Nueva cantidad.
    */
   public updateQuantity(id: string, quantity: number): void {
-    if (quantity <= 0) {
-      this.removeFromCart(id);
+    if (quantity < 1) {
       return;
     }
     this._cartItems.update(items =>
@@ -90,14 +101,43 @@ export class CartService {
    * @returns URL de WhatsApp pre-llenada.
    */
   public generateWhatsAppLink(): string {
-    const phone = '59167940579';
-    let message = 'Hola, quisiera comprar los siguientes productos:%0A';
-    
-    this._cartItems().forEach(item => {
-      message += `- ${item.quantity}x ${item.name} (Descripción: ${item.descripcion}) - $${(item.price * item.quantity).toFixed(2)}%0A`;
-    });
-    
-    message += `%0A*Total:* $${this.total().toFixed(2)}`;
-    return `https://wa.me/${phone}?text=${message}`;
+    const phone = 'tu-numero';
+    const itemsText = this._cartItems()
+      .map(item => {
+        const subtotal = (item.price * item.quantity).toFixed(2);
+        const name = item.name.trim();
+        return `  • *[${item.quantity}x]* *${name}*\n      Precio: *$${subtotal}*`;
+      })
+      .join('\n\n');
+
+    const message = `Hola, quisiera comprar los siguientes productos:\n\n${itemsText}\n\n*Total:* $${this.total().toFixed(2)}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  }
+
+  private loadCartFromStorage(): CartItem[] {
+    if (!this.isBrowser) {
+      return [];
+    }
+    try {
+      const raw = localStorage.getItem(this.STORAGE_KEY);
+      if (!raw) {
+        return [];
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private saveCartToStorage(items: CartItem[]): void {
+    if (!this.isBrowser) {
+      return;
+    }
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Ignorar errores de cuota o almacenamiento bloqueado (ej. navegación privada)
+    }
   }
 }
