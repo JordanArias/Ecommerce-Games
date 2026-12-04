@@ -1,4 +1,5 @@
 <main class="pagina-admin-productos pt-20 md:pt-24 min-h-screen fondo-pagina">
+  @if (isAuthorized()) {
   <div class="contenedor-admin px-4 md:px-margin-desktop py-6 md:py-8 max-w-container-max mx-auto">
     <!-- ====================================================================
          HEADER Y ACCIONES DE ADMIN
@@ -184,11 +185,13 @@
                     <span class="material-symbols-outlined text-base">edit</span>
                     <span class="md:hidden text-[10px] font-bold uppercase">Editar</span>
                   </button>
+                  @if (isAdmin()) {
                   <button (click)="deleteProduct(product.id)"
                     class="flex items-center gap-1.5 px-3 py-1.5 md:p-2 bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-error transition-all rounded">
                     <span class="material-symbols-outlined text-base">delete</span>
                     <span class="md:hidden text-[10px] font-bold uppercase">Eliminar</span>
                   </button>
+                  }
                 </div>
               </td>
             </tr>
@@ -285,6 +288,7 @@
               class="relative group w-20 h-20 rounded-md overflow-hidden border border-outline-variant bg-white shadow-sm flex-shrink-0">
               <img [src]="img" class="w-full h-full object-cover">
               <button type="button" (click)="removeSecondaryImage($index)"
+                [disabled]="isRemovingSecondaryImage(img)"
                 class="absolute top-1 right-1 bg-red-600 text-white rounded-full p-1 opacity-90 hover:opacity-100 hover:scale-110 transition-all shadow-md"
                 title="Eliminar foto">
                 <span class="material-symbols-outlined text-[14px] block leading-none">close</span>
@@ -384,16 +388,23 @@
             <div
               class="flex justify-between items-center p-3 bg-slate-50 rounded-lg border border-outline-variant group gap-2">
               <span class="text-sm font-label-bold text-secondary break-words min-w-0">{{ cat.nombre }}</span>
+              @if (isAdmin()) {
               <button (click)="deleteCategory(cat.id)"
                 class="text-slate-400 hover:text-error transition-colors flex-shrink-0">
                 <span class="material-symbols-outlined text-base">delete</span>
               </button>
+              }
             </div>
             }
           </div>
         </div>
       </div>
     </div>
+  </div>
+  }
+  } @else if (loading()) {
+  <div class="flex items-center justify-center py-24">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary-fixed"></div>
   </div>
   }
 </main>

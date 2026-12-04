@@ -21,14 +21,14 @@
         Productos
       </a>
 
-      @if (authService.userRole() === 'admin' || authService.userRole() === 'cliente') {
+      @if (authService.canManageProducts()) {
       <a routerLink="/admin/products" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
         class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
         Inventario
       </a>
       }
 
-      @if (authService.userRole() === 'admin') {
+      @if (authService.isAdmin()) {
       <a routerLink="/admin/users" routerLinkActive="texto-acento font-bold border-b-2 border-secondary-fixed pb-0.5"
         class="nav-enlace font-label-bold text-sm uppercase tracking-wider texto-descripcion hover:text-secondary transition-colors whitespace-nowrap">
         Usuarios
@@ -101,7 +101,7 @@
       <span>Productos</span>
     </a>
 
-    @if (authService.userRole() === 'admin' || authService.userRole() === 'cliente') {
+    @if (authService.canManageProducts()) {
     <div class="my-1 border-t border-outline-variant"></div>
     <div
       class="text-[10px] font-label-bold uppercase tracking-wider texto-descripcion px-3 py-1 flex items-center gap-1.5">
@@ -117,7 +117,7 @@
     </a>
     }
 
-    @if (authService.userRole() === 'admin') {
+    @if (authService.isAdmin()) {
     <a routerLink="/admin/users" (click)="closeMobileMenu()"
       routerLinkActive="bg-secondary-fixed/10 texto-acento font-bold"
       class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-label-bold texto-titulo hover:bg-slate-50 transition-colors">

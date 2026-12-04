@@ -26,31 +26,34 @@ export class UserService {
   }
 
   /**
-   * Actualiza el rol de un usuario específico.
-   * @param id ID del usuario.
-   * @param rol Nuevo rol ('admin' | 'cliente').
+   * Actualiza el rol de un usuario específico mediante la función RPC segura de Supabase.
+   * @param userId ID del usuario.
+   * @param newRole Nuevo rol ('admin' | 'cliente').
    */
-  public async updateUserRole(id: string, rol: 'admin' | 'cliente'): Promise<AppUser> {
-    const { data, error } = await this._supabase.client
-      .from('usuarios')
-      .update({ rol })
-      .eq('id', id)
-      .select()
-      .single();
-      
+  public async updateUserRole(userId: string, newRole: 'admin' | 'cliente'): Promise<void> {
+    const { error } = await this._supabase.client.rpc(
+      'admin_set_user_role',
+      {
+        target_user_id: userId,
+        new_role: newRole
+      }
+    );
+
     if (error) throw error;
-    return data;
   }
 
   /**
-   * Actualiza los datos generales de un usuario.
+   * Actualiza los datos generales de un usuario (excluyendo el rol, que solo se modifica vía RPC).
    * @param id ID del usuario.
-   * @param updates Objeto con los campos a actualizar.
+   * @param updates Objeto con los campos de perfil a actualizar.
    */
-  public async updateUser(id: string, updates: Partial<AppUser>): Promise<AppUser> {
+  public async updateUser(id: string, updates: Partial<Omit<AppUser, 'rol'>>): Promise<AppUser> {
+    const safeUpdates: Partial<AppUser> = { ...updates };
+    delete safeUpdates.rol;
+
     const { data, error } = await this._supabase.client
       .from('usuarios')
-      .update(updates)
+      .update(safeUpdates)
       .eq('id', id)
       .select()
       .single();
